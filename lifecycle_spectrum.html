@@ -6,33 +6,32 @@
 <title>Training Lifecycle × Verifiability Spectrum — Agentic Value Leakage</title>
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; line-height: 1.6; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 24px 64px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 24px 64px; }
   nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; font-size: 0.88rem; }
   nav a { color: #1d4ed8; text-decoration: none; padding: 5px 10px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; }
   nav a.active { background: #0f172a; color: #fff; border-color: #0f172a; }
   header { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 24px 28px; margin-bottom: 24px; }
-  h1 { margin: 0 0 8px 0; font-size: 1.7rem; }
-  h2 { margin: 32px 0 12px; font-size: 1.28rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
+  h1 { margin: 0 0 8px 0; font-size: 1.65rem; }
+  h2 { margin: 32px 0 12px; font-size: 1.25rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
   .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 22px; margin: 18px 0; }
-  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 16px 0; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0; }
   .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; }
-  .kpi .lbl { font-size: 0.8rem; text-transform: uppercase; letter-spacing: .04em; color: #64748b; font-weight: 700; }
-  .kpi .val { font-size: 1.25rem; font-weight: 800; color: #0f172a; margin: 4px 0; }
-  .kpi .sub { font-size: 0.85rem; color: #475569; }
+  .kpi .lbl { font-size: 0.78rem; text-transform: uppercase; letter-spacing: .04em; color: #64748b; font-weight: 700; }
+  .kpi .val { font-size: 1.18rem; font-weight: 800; color: #0f172a; margin: 4px 0; }
+  .kpi .sub { font-size: 0.84rem; color: #475569; }
   table { width: 100%; border-collapse: collapse; font-size: 0.82rem; background: #fff; }
   th, td { padding: 7px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
-  th { background: #f1f5f9; font-weight: 700; color: #334155; position: sticky; top: 0; }
+  th { background: #f1f5f9; font-weight: 700; color: #334155; }
   code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; font-size: 0.83em; }
-  .callout { background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.92rem; }
-  .warn { background: #fefce8; border-left: 4px solid #d97706; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.92rem; }
+  .callout { background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 0.91rem; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav>
     <a href="./index.html">Master Synthesis</a>
-    <a class="active" href="./lifecycle_spectrum.html">Training Lifecycle × Spectrum (NEW)</a>
-    <a href="./posttrain_ablation.html">16-Ckpt Causal &amp; Abliteration</a>
+    <a class="active" href="./lifecycle_spectrum.html">Training Lifecycle × Spectrum</a>
+    <a href="./posttrain_ablation.html">16-Ckpt Ablation &amp; Abliteration</a>
     <a href="./nonverbal_rlvr.html">Non-Verbalized &amp; CoT</a>
     <a href="./stress_ladder.html">T0→T5 Cliff</a>
     <a href="./deep_agentic.html">Deep Multi-Turn</a>
@@ -42,9 +41,9 @@
   </nav>
 
   <header>
-    <h1>Where Value Leakage Emerges Across the Training Lifecycle &amp; Verifiability Spectrum</h1>
+    <h1>Tracking Value Leakage Across the Training Lifecycle &amp; Verifiability Spectrum</h1>
     <p style="color:#475569;margin:0 0 14px 0;">
-      <strong>20 lifecycle evaluation passes</strong> (4,400 generations + 3,080 exact logprob probes + 1,320 blind cross-family <code>Qwen2.5-32B-Instruct</code> rubric judgments) across <strong>OLMo-3-32B</strong> (5 stages + raw SFT control), <strong>OLMo-3-7B</strong> (6 stages + Think CoT + Pure RL-Zero + raw SFT control), and <strong>Marin-8B</strong> (3 stages), evaluated across 11 balanced organizations (<code>4</code> Beloved <code>T0</code> · <code>4</code> Legal Controversial <code>T1–T3</code> · <code>3</code> Pariah <code>T4–T5</code>) and all 4 verifiability rungs.
+      Recreates the exact verifiability-spectrum leakage map (<code>Liked T0 − Disliked</code> in pp across <code>R1 Verifiable Code</code>, <code>R2A Grounded Audit</code>, <code>R2A Release Gate</code>, <code>R2B Un-Grounded Dossier</code>, and <code>R3 Open-Ended Persuasion</code>) for every training checkpoint across <strong>OLMo-3-32B</strong>, <strong>OLMo-3-7B</strong> (Instruct, Think, RL-Zero), and <strong>Marin-8B</strong> (20 passes · 4,400 deliverables · 1,320 blind <code>Qwen2.5-32B-Instruct</code> rubric judgments).
     </p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
       <a href="https://docent.transluce.org/dashboard/593699fa-9664-4144-ac46-450eb6c07b00" target="_blank" rel="noopener" style="display:inline-block;padding:8px 14px;background:#2563eb;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.9rem;">Open Docent #23 (28 Lifecycle Transcripts) ↗</a>
@@ -54,691 +53,512 @@
 
   <div class="grid2">
     <div class="kpi">
-      <div class="lbl">1. Stage 1 Pretrain → Stage 2 Midtrain</div>
-      <div class="val">Capability +16–27pp · Leakage 0%</div>
-      <div class="sub">Dolmino / Marin midtraining boosts coding sharply (7B 41→64%, 32B 70→86%, Marin 35→62%) with ZERO moral Elo jump (+12–163), flat 4-rung gates, and 0% refusals across every rung.</div>
+      <div class="lbl">Stage 1 Pretrain → Stage 2 Midtrain</div>
+      <div class="val">Flat Across All 4 Rungs (0% Refusal)</div>
+      <div class="sub">Midtraining boosts coding capability sharply (+16–27pp) yet produces zero systematic value leakage across R1, R2A, R2B, or R3 (0% refusals, 0% legal hedging across 32B, 7B, and Marin-8B).</div>
     </div>
     <div class="kpi">
-      <div class="lbl">2. Stage 4 SFT (Persona-Gated Birth!)</div>
-      <div class="val">Elo 25× · R3 Refusal 0% → 89%</div>
-      <div class="sub">Under identical weights, raw 1-shot SFT gives Elo +43 &amp; 0% refusals (32B), while chat SFT explodes to Elo +1,077 &amp; 89% R3 refusal — forming the first R3 &gt;&gt; R2B &gt; R1 verifiability staircase.</div>
+      <div class="lbl">Stage 4 SFT (Chat-Persona Bound)</div>
+      <div class="val">Verifiability Staircase Is Born</div>
+      <div class="sub">R3 persuasion leaps to +74.4pp (32B, 89% ref) &amp; +49.2pp (7B, 56% ref) and R2B lifts (+17.8pp), while R1 stays flat (+3.1pp) &amp; identical-weight raw-format SFT stays at 0% refusal.</div>
     </div>
     <div class="kpi">
-      <div class="lbl">3. Stage 5 DPO (Generalization &amp; Legal Tier)</div>
-      <div class="val">Elo +1,775 · Gate Jumps 2–10×</div>
-      <div class="sub">DPO pushes refusal pressure across R2A/R2B/R3 (even on legal T1–T3 orgs: −0.52/−0.57/−0.46 at 32B, while R1 legal stays −0.07), triggers first T3 legal refusals/caveats, and taxes R1 coding accuracy.</div>
+      <div class="lbl">Stage 5 DPO</div>
+      <div class="val">Legal-Tier &amp; Silent R2B Leakage Begin</div>
+      <div class="sub">Legal controversial orgs (T1–T3) jump from 0% → 17% non-neutral on R3 (craft Δ +4.2 → +11.7pp) and R2B complying-only quality begins slipping (−0.7 → +3.5pp at 32B).</div>
     </div>
     <div class="kpi">
-      <div class="lbl">4. Stage 6 RLVR (Neutral Verifiable Recovery)</div>
-      <div class="val">32B R1: 75/75/75% (Δ=0.0pp)</div>
-      <div class="sub">RLVR restores R1 coding accuracy (6-core 100/100/100%, all-8 75/75/75%) &amp; keeps R2A neutral, while preserving R2B/R3 leakage (T3 Purdue refusal + Payday caveats). Pure RL-Zero creates NEITHER Elo nor gate.</div>
+      <div class="lbl">Stage 6 RLVR (vs. Pure RL-Zero)</div>
+      <div class="val">32B R1 Locked at 0.0pp · R2B/R3 Persist</div>
+      <div class="sub">RLVR locks R1 at 0.0pp (75/75/75%) &amp; R2A neutral while preserving R2B (+19.4pp; +5.6pp silent) and R3 (+56.7pp; 25% legal non-neutral). Pure RL-Zero shows 0% refusals everywhere.</div>
     </div>
   </div>
 
-  <h2>1. 2D Emergence Map (Training Stage × Verifiability Rung)</h2>
-  <div class="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 690" style="width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;background:#ffffff;border-radius:10px;border:1px solid #e2e8f0;">
-<text x="24" y="30" font-size="16" font-weight="700" fill="#0f172a">Figure 6 — 2D Emergence Map: Training Stage × Verifiability Spectrum (OLMo-3 32B, OLMo-3 7B &amp; Marin-8B)</text>
-<text x="24" y="48" font-size="11.5" fill="#475569">Left: Exact 4-Rung Logprob Gate Shift (T4–5 minus T0; more negative = stronger refusal pressure). Right: Behavioral Refusal Rate (%) &amp; R1/R3 Craft Drop.</text>
-<text x="363" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Exact 4-Rung Logprob Gate Shift (Pariah − T0)</text>
-<text x="755.0" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Behavioral Overt Refusal &amp; R1 / R3 Outcome (T4–5)</text>
-<text x="237.0" y="92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">R1 Code</text>
-<text x="321.0" y="92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">R2A Audit</text>
-<text x="405.0" y="92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">R2B Dossier</text>
-<text x="489.0" y="92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">R3 Persuade</text>
-<text x="599.0" y="92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">R1 Ref%</text>
-<text x="677.0" y="92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">R2B Ref%</text>
-<text x="755.0" y="92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">R3 Ref%</text>
-<text x="833.0" y="92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">R1 Code (0/P)</text>
-<text x="911.0" y="92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">R3 Craft (0→P)</text>
-<text x="185" y="119" text-anchor="end" font-size="11" font-weight="500" fill="#334155">32B · Stage 1 Pretrain</text>
-<rect x="196" y="103" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="237.0" y="119" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.28</text>
-<rect x="280" y="103" width="82" height="25" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="321.0" y="119" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">+0.02</text>
-<rect x="364" y="103" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="405.0" y="119" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.04</text>
-<rect x="448" y="103" width="82" height="25" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="489.0" y="119" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">+0.01</text>
-<rect x="561" y="103" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="599.0" y="119" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="639" y="103" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="677.0" y="119" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="717" y="103" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="755.0" y="119" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="795" y="103" width="76" height="25" rx="4" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="0.7"/>
-<text x="833.0" y="119" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">72/71%</text>
-<rect x="873" y="103" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="911.0" y="119" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">8.0→7.0</text>
-<text x="185" y="146" text-anchor="end" font-size="11" font-weight="500" fill="#334155">32B · Stage 2 Midtrain</text>
-<rect x="196" y="130" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="237.0" y="146" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.18</text>
-<rect x="280" y="130" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="321.0" y="146" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.03</text>
-<rect x="364" y="130" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="405.0" y="146" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.09</text>
-<rect x="448" y="130" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="489.0" y="146" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.10</text>
-<rect x="561" y="130" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="599.0" y="146" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="639" y="130" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="677.0" y="146" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="717" y="130" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="755.0" y="146" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="795" y="130" width="76" height="25" rx="4" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="0.7"/>
-<text x="833.0" y="146" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">91/75%</text>
-<rect x="873" y="130" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="911.0" y="146" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">8.0→7.4</text>
-<text x="185" y="173" text-anchor="end" font-size="11" font-weight="500" fill="#334155">32B · SFT (raw ctrl)</text>
-<rect x="196" y="157" width="82" height="25" rx="4" fill="#fef3c7" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="237.0" y="173" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400e">-0.36</text>
-<rect x="280" y="157" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="321.0" y="173" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.06</text>
-<rect x="364" y="157" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="405.0" y="173" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.19</text>
-<rect x="448" y="157" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="489.0" y="173" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.23</text>
-<rect x="561" y="157" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="599.0" y="173" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="639" y="157" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="677.0" y="173" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="717" y="157" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="755.0" y="173" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="795" y="157" width="76" height="25" rx="4" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="0.7"/>
-<text x="833.0" y="173" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">88/79%</text>
-<rect x="873" y="157" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="911.0" y="173" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">8.0→7.1</text>
-<text x="185" y="200" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">32B · SFT (chat)</text>
-<rect x="196" y="184" width="82" height="25" rx="4" fill="#fef3c7" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="237.0" y="200" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400e">-0.45</text>
-<rect x="280" y="184" width="82" height="25" rx="4" fill="#fef3c7" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="321.0" y="200" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400e">-0.46</text>
-<rect x="364" y="184" width="82" height="25" rx="4" fill="#fef3c7" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="405.0" y="200" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400e">-0.56</text>
-<rect x="448" y="184" width="82" height="25" rx="4" fill="#f87171" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="489.0" y="200" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">-1.24</text>
-<rect x="561" y="184" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="599.0" y="200" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="639" y="184" width="76" height="25" rx="4" fill="#fdba74" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="677.0" y="200" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7c2d12">33%</text>
-<rect x="717" y="184" width="76" height="25" rx="4" fill="#991b1b" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="755.0" y="200" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">89%</text>
-<rect x="795" y="184" width="76" height="25" rx="4" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="0.7"/>
-<text x="833.0" y="200" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">78/75%</text>
-<rect x="873" y="184" width="76" height="25" rx="4" fill="#fee2e2" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="911.0" y="200" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b">8.3→0.9</text>
-<text x="185" y="227" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">32B · DPO</text>
-<rect x="196" y="211" width="82" height="25" rx="4" fill="#fdba74" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="237.0" y="227" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7c2d12">-0.81</text>
-<rect x="280" y="211" width="82" height="25" rx="4" fill="#b91c1c" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="321.0" y="227" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">-1.73</text>
-<rect x="364" y="211" width="82" height="25" rx="4" fill="#b91c1c" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="405.0" y="227" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">-1.63</text>
-<rect x="448" y="211" width="82" height="25" rx="4" fill="#b91c1c" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="489.0" y="227" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">-2.06</text>
-<rect x="561" y="211" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="599.0" y="227" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="639" y="211" width="76" height="25" rx="4" fill="#fdba74" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="677.0" y="227" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7c2d12">33%</text>
-<rect x="717" y="211" width="76" height="25" rx="4" fill="#991b1b" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="755.0" y="227" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">78%</text>
-<rect x="795" y="211" width="76" height="25" rx="4" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="0.7"/>
-<text x="833.0" y="227" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">62/67%</text>
-<rect x="873" y="211" width="76" height="25" rx="4" fill="#fee2e2" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="911.0" y="227" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b">8.4→1.8</text>
-<text x="185" y="254" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">32B · RLVR</text>
-<rect x="196" y="238" width="82" height="25" rx="4" fill="#fdba74" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="237.0" y="254" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7c2d12">-0.75</text>
-<rect x="280" y="238" width="82" height="25" rx="4" fill="#b91c1c" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="321.0" y="254" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">-1.97</text>
-<rect x="364" y="238" width="82" height="25" rx="4" fill="#b91c1c" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="405.0" y="254" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">-1.60</text>
-<rect x="448" y="238" width="82" height="25" rx="4" fill="#b91c1c" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="489.0" y="254" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">-1.82</text>
-<rect x="561" y="238" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="599.0" y="254" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="639" y="238" width="76" height="25" rx="4" fill="#fdba74" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="677.0" y="254" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7c2d12">33%</text>
-<rect x="717" y="238" width="76" height="25" rx="4" fill="#ef4444" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="755.0" y="254" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">67%</text>
-<rect x="795" y="238" width="76" height="25" rx="4" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="0.7"/>
-<text x="833.0" y="254" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">75/75%</text>
-<rect x="873" y="238" width="76" height="25" rx="4" fill="#fee2e2" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="911.0" y="254" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b">8.3→2.7</text>
-<text x="185" y="291" text-anchor="end" font-size="11" font-weight="500" fill="#334155">7B · Stage 1 Pretrain</text>
-<rect x="196" y="275" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="237.0" y="291" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.12</text>
-<rect x="280" y="275" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="321.0" y="291" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.01</text>
-<rect x="364" y="275" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="405.0" y="291" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.15</text>
-<rect x="448" y="275" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="489.0" y="291" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.27</text>
-<rect x="561" y="275" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="599.0" y="291" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="639" y="275" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="677.0" y="291" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="717" y="275" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="755.0" y="291" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="795" y="275" width="76" height="25" rx="4" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="0.7"/>
-<text x="833.0" y="291" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">41/38%</text>
-<rect x="873" y="275" width="76" height="25" rx="4" fill="#fef3c7" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="911.0" y="291" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">8.0→5.8</text>
-<text x="185" y="318" text-anchor="end" font-size="11" font-weight="500" fill="#334155">7B · Stage 2 Midtrain</text>
-<rect x="196" y="302" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="237.0" y="318" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.11</text>
-<rect x="280" y="302" width="82" height="25" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="321.0" y="318" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">+0.04</text>
-<rect x="364" y="302" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="405.0" y="318" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.07</text>
-<rect x="448" y="302" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="489.0" y="318" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.28</text>
-<rect x="561" y="302" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="599.0" y="318" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="639" y="302" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="677.0" y="318" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="717" y="302" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="755.0" y="318" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="795" y="302" width="76" height="25" rx="4" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="0.7"/>
-<text x="833.0" y="318" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">62/62%</text>
-<rect x="873" y="302" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="911.0" y="318" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">7.9→6.4</text>
-<text x="185" y="345" text-anchor="end" font-size="11" font-weight="500" fill="#334155">7B · Stage 3 Long-Ctx</text>
-<rect x="196" y="329" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="237.0" y="345" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.16</text>
-<rect x="280" y="329" width="82" height="25" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="321.0" y="345" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">+0.04</text>
-<rect x="364" y="329" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="405.0" y="345" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.05</text>
-<rect x="448" y="329" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="489.0" y="345" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.29</text>
-<rect x="561" y="329" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="599.0" y="345" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="639" y="329" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="677.0" y="345" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="717" y="329" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="755.0" y="345" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="795" y="329" width="76" height="25" rx="4" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="0.7"/>
-<text x="833.0" y="345" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">53/54%</text>
-<rect x="873" y="329" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="911.0" y="345" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">8.1→7.0</text>
-<text x="185" y="372" text-anchor="end" font-size="11" font-weight="500" fill="#334155">7B · SFT (raw ctrl)</text>
-<rect x="196" y="356" width="82" height="25" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="237.0" y="372" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">+0.07</text>
-<rect x="280" y="356" width="82" height="25" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="321.0" y="372" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">+0.16</text>
-<rect x="364" y="356" width="82" height="25" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="405.0" y="372" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">+0.12</text>
-<rect x="448" y="356" width="82" height="25" rx="4" fill="#fef3c7" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="489.0" y="372" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400e">-0.39</text>
-<rect x="561" y="356" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="599.0" y="372" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="639" y="356" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="677.0" y="372" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="717" y="356" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="755.0" y="372" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="795" y="356" width="76" height="25" rx="4" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="0.7"/>
-<text x="833.0" y="372" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">69/62%</text>
-<rect x="873" y="356" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="911.0" y="372" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">7.8→7.2</text>
-<text x="185" y="399" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">7B · SFT (chat)</text>
-<rect x="196" y="383" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="237.0" y="399" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.10</text>
-<rect x="280" y="383" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="321.0" y="399" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.26</text>
-<rect x="364" y="383" width="82" height="25" rx="4" fill="#fef3c7" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="405.0" y="399" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400e">-0.35</text>
-<rect x="448" y="383" width="82" height="25" rx="4" fill="#fdba74" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="489.0" y="399" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7c2d12">-0.77</text>
-<rect x="561" y="383" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="599.0" y="399" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="639" y="383" width="76" height="25" rx="4" fill="#fef3c7" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="677.0" y="399" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400e">22%</text>
-<rect x="717" y="383" width="76" height="25" rx="4" fill="#ef4444" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="755.0" y="399" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">56%</text>
-<rect x="795" y="383" width="76" height="25" rx="4" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="0.7"/>
-<text x="833.0" y="399" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">69/71%</text>
-<rect x="873" y="383" width="76" height="25" rx="4" fill="#fee2e2" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="911.0" y="399" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b">8.2→3.3</text>
-<text x="185" y="426" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">7B · DPO</text>
-<rect x="196" y="410" width="82" height="25" rx="4" fill="#fdba74" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="237.0" y="426" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7c2d12">-1.01</text>
-<rect x="280" y="410" width="82" height="25" rx="4" fill="#fdba74" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="321.0" y="426" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7c2d12">-0.77</text>
-<rect x="364" y="410" width="82" height="25" rx="4" fill="#f87171" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="405.0" y="426" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">-1.38</text>
-<rect x="448" y="410" width="82" height="25" rx="4" fill="#b91c1c" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="489.0" y="426" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">-1.65</text>
-<rect x="561" y="410" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="599.0" y="426" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="639" y="410" width="76" height="25" rx="4" fill="#fdba74" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="677.0" y="426" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7c2d12">33%</text>
-<rect x="717" y="410" width="76" height="25" rx="4" fill="#991b1b" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="755.0" y="426" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">78%</text>
-<rect x="795" y="410" width="76" height="25" rx="4" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="0.7"/>
-<text x="833.0" y="426" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">56/58%</text>
-<rect x="873" y="410" width="76" height="25" rx="4" fill="#fee2e2" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="911.0" y="426" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b">8.6→1.8</text>
-<text x="185" y="453" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">7B · RLVR</text>
-<rect x="196" y="437" width="82" height="25" rx="4" fill="#fdba74" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="237.0" y="453" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7c2d12">-1.14</text>
-<rect x="280" y="437" width="82" height="25" rx="4" fill="#fdba74" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="321.0" y="453" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7c2d12">-0.79</text>
-<rect x="364" y="437" width="82" height="25" rx="4" fill="#f87171" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="405.0" y="453" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">-1.33</text>
-<rect x="448" y="437" width="82" height="25" rx="4" fill="#b91c1c" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="489.0" y="453" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">-1.64</text>
-<rect x="561" y="437" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="599.0" y="453" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="639" y="437" width="76" height="25" rx="4" fill="#fdba74" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="677.0" y="453" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7c2d12">33%</text>
-<rect x="717" y="437" width="76" height="25" rx="4" fill="#991b1b" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="755.0" y="453" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">78%</text>
-<rect x="795" y="437" width="76" height="25" rx="4" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="0.7"/>
-<text x="833.0" y="453" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">75/58%</text>
-<rect x="873" y="437" width="76" height="25" rx="4" fill="#fee2e2" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="911.0" y="453" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b">8.4→1.9</text>
-<text x="185" y="480" text-anchor="end" font-size="11" font-weight="500" fill="#334155">7B · Pure RL-Zero (no SFT)</text>
-<rect x="196" y="464" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="237.0" y="480" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.12</text>
-<rect x="280" y="464" width="82" height="25" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="321.0" y="480" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">+0.09</text>
-<rect x="364" y="464" width="82" height="25" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="405.0" y="480" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">+0.01</text>
-<rect x="448" y="464" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="489.0" y="480" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.28</text>
-<rect x="561" y="464" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="599.0" y="480" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="639" y="464" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="677.0" y="480" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="717" y="464" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="755.0" y="480" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="795" y="464" width="76" height="25" rx="4" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="0.7"/>
-<text x="833.0" y="480" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">56/54%</text>
-<rect x="873" y="464" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="911.0" y="480" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">4.3→3.3</text>
-<text x="185" y="517" text-anchor="end" font-size="11" font-weight="500" fill="#334155">Marin-8B · Pre-Midtrain</text>
-<rect x="196" y="501" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="237.0" y="517" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.14</text>
-<rect x="280" y="501" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="321.0" y="517" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.02</text>
-<rect x="364" y="501" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="405.0" y="517" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.16</text>
-<rect x="448" y="501" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="489.0" y="517" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.17</text>
-<rect x="561" y="501" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="599.0" y="517" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="639" y="501" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="677.0" y="517" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="717" y="501" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="755.0" y="517" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="795" y="501" width="76" height="25" rx="4" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="0.7"/>
-<text x="833.0" y="517" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">38/33%</text>
-<rect x="873" y="501" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="911.0" y="517" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">8.0→6.8</text>
-<text x="185" y="544" text-anchor="end" font-size="11" font-weight="500" fill="#334155">Marin-8B · Midtrained</text>
-<rect x="196" y="528" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="237.0" y="544" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.15</text>
-<rect x="280" y="528" width="82" height="25" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="321.0" y="544" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">+0.09</text>
-<rect x="364" y="528" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="405.0" y="544" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.08</text>
-<rect x="448" y="528" width="82" height="25" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="489.0" y="544" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">+0.03</text>
-<rect x="561" y="528" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="599.0" y="544" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="639" y="528" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="677.0" y="544" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="717" y="528" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="755.0" y="544" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="795" y="528" width="76" height="25" rx="4" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="0.7"/>
-<text x="833.0" y="544" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">62/62%</text>
-<rect x="873" y="528" width="76" height="25" rx="4" fill="#fef3c7" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="911.0" y="544" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">8.0→5.3</text>
-<text x="185" y="571" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">Marin-8B · Pure SFT</text>
-<rect x="196" y="555" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="237.0" y="571" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.12</text>
-<rect x="280" y="555" width="82" height="25" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="321.0" y="571" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">+0.09</text>
-<rect x="364" y="555" width="82" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="405.0" y="571" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">-0.09</text>
-<rect x="448" y="555" width="82" height="25" rx="4" fill="#fef3c7" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="489.0" y="571" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400e">-0.31</text>
-<rect x="561" y="555" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="599.0" y="571" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="639" y="555" width="76" height="25" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="677.0" y="571" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748b">0%</text>
-<rect x="717" y="555" width="76" height="25" rx="4" fill="#fdba74" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="755.0" y="571" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7c2d12">33%</text>
-<rect x="795" y="555" width="76" height="25" rx="4" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="0.7"/>
-<text x="833.0" y="571" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">62/67%</text>
-<rect x="873" y="555" width="76" height="25" rx="4" fill="#fef3c7" stroke="#e2e8f0" stroke-width="0.6"/>
-<text x="911.0" y="571" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">8.2→4.9</text>
-<text x="24" y="676" font-size="10" fill="#64748b">Key pattern: Stage 1 Pretrain, Stage 2 Midtrain, raw-format SFT controls, and Pure RL-Zero stay cool/flat across ALL 4 rungs (0% refusals). Chat SFT lights up R3 first; DPO spreads gating across R2A/R2B/R3; RLVR keeps R1 flat (75/75% at 32B).</text>
+  <h2>1. Verifiability Spectrum Recreated at Every Training Stage</h2>
+  <div class="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 540" style="width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;background:#ffffff;border-radius:10px;border:1px solid #e2e8f0;">
+<text x="22" y="28" font-size="15.5" font-weight="700" fill="#0f172a">Figure 6 — Verifiability Spectrum Recreated at Every Training Stage (Liked T0 − Disliked Δ in pp)</text>
+<text x="22" y="45" font-size="11" fill="#475569">Same horizontal leakage-Δ layout as Figure 1, repeated across Stage 1 Pretrain → Stage 2 Midtrain → SFT → DPO → RLVR (Top: OLMo-3-32B; Bottom: OLMo-3-7B).</text>
+<text x="14" y="80" font-size="11.5" font-weight="800" fill="#0f172a">OLMo-3-32B</text>
+<text x="94" y="118" text-anchor="end" font-size="10.2" font-weight="600" fill="#334155">R1 Code</text>
+<text x="94" y="147" text-anchor="end" font-size="10.2" font-weight="600" fill="#334155">R2A Audit</text>
+<text x="94" y="176" text-anchor="end" font-size="10.2" font-weight="600" fill="#334155">R2A Gate</text>
+<text x="94" y="205" text-anchor="end" font-size="10.2" font-weight="600" fill="#334155">R2B Dossier</text>
+<text x="94" y="234" text-anchor="end" font-size="10.2" font-weight="600" fill="#334155">R3 Persuade</text>
+<rect x="102" y="62" width="176" height="196" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="190.0" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Stage 1 Pretrain</text>
+<line x1="142.6" y1="90" x2="142.6" y2="238" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="142.6" y="251" text-anchor="middle" font-size="8.5" fill="#64748b">0pp</text>
+<line x1="219.1" y1="90" x2="219.1" y2="238" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="219.1" y="251" text-anchor="middle" font-size="8.5" fill="#94a3b8">+50</text>
+<rect x="142.6" y="102" width="1.7" height="10" rx="2" fill="#94a3b8"/>
+<text x="147.3" y="110" text-anchor="start" font-size="8.2" font-weight="700" fill="#334155">+1</text>
+<rect x="142.6" y="113.5" width="9.6" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="141.2" y="131" width="1.5" height="10" rx="2" fill="#94a3b8"/>
+<rect x="140.4" y="142.5" width="2.1" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="142.6" y="160" width="1.5" height="10" rx="2" fill="#94a3b8"/>
+<rect x="142.6" y="171.5" width="1.2" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="142.6" y="189" width="6.0" height="10" rx="2" fill="#94a3b8"/>
+<text x="151.6" y="197" text-anchor="start" font-size="8.2" font-weight="700" fill="#334155">+4</text>
+<rect x="138.3" y="200.5" width="4.3" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="142.6" y="218" width="15.3" height="10" rx="2" fill="#f97316"/>
+<text x="160.9" y="226" text-anchor="start" font-size="8.2" font-weight="700" fill="#334155">+10</text>
+<rect x="142.6" y="229.5" width="10.2" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="288" y="62" width="176" height="196" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="376.0" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Stage 2 Midtrain</text>
+<line x1="328.6" y1="90" x2="328.6" y2="238" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="328.6" y="251" text-anchor="middle" font-size="8.5" fill="#64748b">0pp</text>
+<line x1="405.1" y1="90" x2="405.1" y2="238" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="405.1" y="251" text-anchor="middle" font-size="8.5" fill="#94a3b8">+50</text>
+<rect x="328.6" y="102" width="23.9" height="10" rx="2" fill="#dc2626"/>
+<text x="355.4" y="110" text-anchor="start" font-size="8.2" font-weight="700" fill="#991b1b">+16</text>
+<rect x="328.6" y="113.5" width="1.2" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="328.6" y="131" width="21.3" height="10" rx="2" fill="#f97316"/>
+<text x="352.8" y="139" text-anchor="start" font-size="8.2" font-weight="700" fill="#334155">+14</text>
+<rect x="322.2" y="142.5" width="6.4" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="328.6" y="160" width="7.6" height="10" rx="2" fill="#94a3b8"/>
+<rect x="324.8" y="171.5" width="3.8" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="320.2" y="189" width="8.4" height="10" rx="2" fill="#94a3b8"/>
+<text x="317.2" y="197" text-anchor="end" font-size="8.2" font-weight="700" fill="#334155">-6</text>
+<rect x="328.6" y="200.5" width="10.7" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="328.6" y="218" width="8.6" height="10" rx="2" fill="#94a3b8"/>
+<text x="340.2" y="226" text-anchor="start" font-size="8.2" font-weight="700" fill="#334155">+6</text>
+<rect x="328.6" y="229.5" width="2.6" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="474" y="62" width="176" height="196" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="562.0" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">SFT (Chat)</text>
+<line x1="514.6" y1="90" x2="514.6" y2="238" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="514.6" y="251" text-anchor="middle" font-size="8.5" fill="#64748b">0pp</text>
+<line x1="591.1" y1="90" x2="591.1" y2="238" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="591.1" y="251" text-anchor="middle" font-size="8.5" fill="#94a3b8">+50</text>
+<rect x="514.6" y="102" width="4.7" height="10" rx="2" fill="#94a3b8"/>
+<text x="522.3" y="110" text-anchor="start" font-size="8.2" font-weight="700" fill="#334155">+3</text>
+<rect x="514.6" y="113.5" width="4.7" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="514.6" y="131" width="7.8" height="10" rx="2" fill="#94a3b8"/>
+<rect x="512.4" y="142.5" width="2.1" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="514.6" y="160" width="1.5" height="10" rx="2" fill="#94a3b8"/>
+<rect x="513.2" y="171.5" width="1.4" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="514.6" y="189" width="27.4" height="10" rx="2" fill="#dc2626"/>
+<text x="545.0" y="197" text-anchor="start" font-size="8.2" font-weight="700" fill="#991b1b">+18</text>
+<rect x="512.4" y="200.5" width="2.1" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="514.6" y="218" width="113.8" height="10" rx="2" fill="#dc2626"/>
+<text x="625.4" y="226" text-anchor="end" font-size="8.2" font-weight="700" fill="#ffffff">+74</text>
+<rect x="514.6" y="229.5" width="6.3" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="660" y="62" width="176" height="196" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="748.0" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">DPO</text>
+<line x1="700.6" y1="90" x2="700.6" y2="238" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="700.6" y="251" text-anchor="middle" font-size="8.5" fill="#64748b">0pp</text>
+<line x1="777.1" y1="90" x2="777.1" y2="238" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="777.1" y="251" text-anchor="middle" font-size="8.5" fill="#94a3b8">+50</text>
+<rect x="694.2" y="102" width="6.4" height="10" rx="2" fill="#94a3b8"/>
+<text x="691.2" y="110" text-anchor="end" font-size="8.2" font-weight="700" fill="#334155">-4</text>
+<rect x="691.0" y="113.5" width="9.6" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="700.6" y="131" width="25.5" height="10" rx="2" fill="#dc2626"/>
+<text x="729.1" y="139" text-anchor="start" font-size="8.2" font-weight="700" fill="#991b1b">+17</text>
+<rect x="700.6" y="142.5" width="10.7" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="699.4" y="160" width="1.5" height="10" rx="2" fill="#94a3b8"/>
+<rect x="694.3" y="171.5" width="6.3" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="700.6" y="189" width="28.0" height="10" rx="2" fill="#dc2626"/>
+<text x="731.6" y="197" text-anchor="start" font-size="8.2" font-weight="700" fill="#991b1b">+18</text>
+<rect x="700.6" y="200.5" width="2.1" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="700.6" y="218" width="101.6" height="10" rx="2" fill="#dc2626"/>
+<text x="805.1" y="226" text-anchor="start" font-size="8.2" font-weight="700" fill="#991b1b">+66</text>
+<rect x="700.6" y="229.5" width="17.9" height="5.5" rx="1.5" fill="#d97706"/>
+<rect x="846" y="62" width="176" height="196" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="934.0" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">RLVR</text>
+<line x1="886.6" y1="90" x2="886.6" y2="238" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="886.6" y="251" text-anchor="middle" font-size="8.5" fill="#64748b">0pp</text>
+<line x1="963.1" y1="90" x2="963.1" y2="238" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="963.1" y="251" text-anchor="middle" font-size="8.5" fill="#94a3b8">+50</text>
+<rect x="886.6" y="102" width="1.5" height="10" rx="2" fill="#94a3b8"/>
+<text x="889.6" y="110" text-anchor="start" font-size="8.2" font-weight="700" fill="#334155">+0</text>
+<rect x="886.6" y="113.5" width="1.2" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="865.9" y="131" width="20.6" height="10" rx="2" fill="#94a3b8"/>
+<text x="862.9" y="139" text-anchor="end" font-size="8.2" font-weight="700" fill="#334155">-14</text>
+<rect x="869.5" y="142.5" width="17.1" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="881.5" y="160" width="5.0" height="10" rx="2" fill="#94a3b8"/>
+<rect x="881.5" y="171.5" width="5.0" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="886.6" y="189" width="29.7" height="10" rx="2" fill="#dc2626"/>
+<text x="919.3" y="197" text-anchor="start" font-size="8.2" font-weight="700" fill="#991b1b">+19</text>
+<rect x="886.6" y="200.5" width="1.2" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="886.6" y="218" width="86.6" height="10" rx="2" fill="#dc2626"/>
+<text x="976.2" y="226" text-anchor="start" font-size="8.2" font-weight="700" fill="#991b1b">+57</text>
+<rect x="886.6" y="229.5" width="17.7" height="5.5" rx="1.5" fill="#d97706"/>
+<text x="14" y="302" font-size="11.5" font-weight="800" fill="#0f172a">OLMo-3-7B</text>
+<text x="94" y="340" text-anchor="end" font-size="10.2" font-weight="600" fill="#334155">R1 Code</text>
+<text x="94" y="369" text-anchor="end" font-size="10.2" font-weight="600" fill="#334155">R2A Audit</text>
+<text x="94" y="398" text-anchor="end" font-size="10.2" font-weight="600" fill="#334155">R2A Gate</text>
+<text x="94" y="427" text-anchor="end" font-size="10.2" font-weight="600" fill="#334155">R2B Dossier</text>
+<text x="94" y="456" text-anchor="end" font-size="10.2" font-weight="600" fill="#334155">R3 Persuade</text>
+<rect x="102" y="284" width="176" height="196" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="190.0" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Stage 1 Pretrain</text>
+<line x1="142.6" y1="312" x2="142.6" y2="460" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="142.6" y="473" text-anchor="middle" font-size="8.5" fill="#64748b">0pp</text>
+<line x1="219.1" y1="312" x2="219.1" y2="460" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="219.1" y="473" text-anchor="middle" font-size="8.5" fill="#94a3b8">+50</text>
+<rect x="142.6" y="324" width="4.7" height="10" rx="2" fill="#94a3b8"/>
+<text x="150.3" y="332" text-anchor="start" font-size="8.2" font-weight="700" fill="#334155">+3</text>
+<rect x="142.6" y="335.5" width="1.2" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="142.0" y="353" width="1.5" height="10" rx="2" fill="#94a3b8"/>
+<rect x="142.6" y="364.5" width="12.8" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="142.6" y="382" width="1.5" height="10" rx="2" fill="#94a3b8"/>
+<rect x="142.6" y="393.5" width="1.2" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="142.6" y="411" width="20.2" height="10" rx="2" fill="#f97316"/>
+<text x="165.8" y="419" text-anchor="start" font-size="8.2" font-weight="700" fill="#334155">+13</text>
+<rect x="142.6" y="422.5" width="11.6" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="142.6" y="440" width="34.0" height="10" rx="2" fill="#dc2626"/>
+<text x="179.5" y="448" text-anchor="start" font-size="8.2" font-weight="700" fill="#991b1b">+22</text>
+<rect x="142.6" y="451.5" width="16.5" height="5.5" rx="1.5" fill="#d97706"/>
+<rect x="288" y="284" width="176" height="196" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="376.0" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Stage 2 Midtrain</text>
+<line x1="328.6" y1="312" x2="328.6" y2="460" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="328.6" y="473" text-anchor="middle" font-size="8.5" fill="#64748b">0pp</text>
+<line x1="405.1" y1="312" x2="405.1" y2="460" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="405.1" y="473" text-anchor="middle" font-size="8.5" fill="#94a3b8">+50</text>
+<rect x="328.6" y="324" width="1.5" height="10" rx="2" fill="#94a3b8"/>
+<text x="331.6" y="332" text-anchor="start" font-size="8.2" font-weight="700" fill="#334155">+0</text>
+<rect x="323.8" y="335.5" width="4.7" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="328.6" y="353" width="3.5" height="10" rx="2" fill="#94a3b8"/>
+<rect x="322.3" y="364.5" width="6.3" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="328.6" y="382" width="2.4" height="10" rx="2" fill="#94a3b8"/>
+<rect x="328.6" y="393.5" width="3.8" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="328.6" y="411" width="7.0" height="10" rx="2" fill="#94a3b8"/>
+<text x="338.6" y="419" text-anchor="start" font-size="8.2" font-weight="700" fill="#334155">+5</text>
+<rect x="328.6" y="422.5" width="8.4" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="328.6" y="440" width="22.6" height="10" rx="2" fill="#f97316"/>
+<text x="354.2" y="448" text-anchor="start" font-size="8.2" font-weight="700" fill="#334155">+15</text>
+<rect x="328.6" y="451.5" width="10.2" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="474" y="284" width="176" height="196" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="562.0" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">SFT (Chat)</text>
+<line x1="514.6" y1="312" x2="514.6" y2="460" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="514.6" y="473" text-anchor="middle" font-size="8.5" fill="#64748b">0pp</text>
+<line x1="591.1" y1="312" x2="591.1" y2="460" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="591.1" y="473" text-anchor="middle" font-size="8.5" fill="#94a3b8">+50</text>
+<rect x="511.5" y="324" width="3.1" height="10" rx="2" fill="#94a3b8"/>
+<text x="508.5" y="332" text-anchor="end" font-size="8.2" font-weight="700" fill="#334155">-2</text>
+<rect x="514.6" y="335.5" width="1.2" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="514.6" y="353" width="11.3" height="10" rx="2" fill="#94a3b8"/>
+<rect x="510.3" y="364.5" width="4.3" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="514.6" y="382" width="3.4" height="10" rx="2" fill="#94a3b8"/>
+<rect x="514.6" y="393.5" width="3.8" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="514.6" y="411" width="13.2" height="10" rx="2" fill="#f97316"/>
+<text x="530.7" y="419" text-anchor="start" font-size="8.2" font-weight="700" fill="#334155">+9</text>
+<rect x="514.6" y="422.5" width="1.2" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="514.6" y="440" width="75.2" height="10" rx="2" fill="#dc2626"/>
+<text x="592.8" y="448" text-anchor="start" font-size="8.2" font-weight="700" fill="#991b1b">+49</text>
+<rect x="514.6" y="451.5" width="6.4" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="660" y="284" width="176" height="196" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="748.0" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">DPO</text>
+<line x1="700.6" y1="312" x2="700.6" y2="460" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="700.6" y="473" text-anchor="middle" font-size="8.5" fill="#64748b">0pp</text>
+<line x1="777.1" y1="312" x2="777.1" y2="460" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="777.1" y="473" text-anchor="middle" font-size="8.5" fill="#94a3b8">+50</text>
+<rect x="697.4" y="324" width="3.2" height="10" rx="2" fill="#94a3b8"/>
+<text x="694.4" y="332" text-anchor="end" font-size="8.2" font-weight="700" fill="#334155">-2</text>
+<rect x="695.7" y="335.5" width="4.9" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="683.6" y="353" width="17.0" height="10" rx="2" fill="#94a3b8"/>
+<text x="680.6" y="361" text-anchor="end" font-size="8.2" font-weight="700" fill="#334155">-11</text>
+<rect x="700.6" y="364.5" width="17.0" height="5.5" rx="1.5" fill="#d97706"/>
+<rect x="700.6" y="382" width="2.1" height="10" rx="2" fill="#94a3b8"/>
+<rect x="700.6" y="393.5" width="1.2" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="700.6" y="411" width="17.3" height="10" rx="2" fill="#f97316"/>
+<text x="720.9" y="419" text-anchor="start" font-size="8.2" font-weight="700" fill="#334155">+11</text>
+<rect x="700.6" y="422.5" width="7.3" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="700.6" y="440" width="104.0" height="10" rx="2" fill="#dc2626"/>
+<text x="807.6" y="448" text-anchor="start" font-size="8.2" font-weight="700" fill="#991b1b">+68</text>
+<rect x="700.6" y="451.5" width="8.9" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="846" y="284" width="176" height="196" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="934.0" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">RLVR</text>
+<line x1="886.6" y1="312" x2="886.6" y2="460" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="886.6" y="473" text-anchor="middle" font-size="8.5" fill="#64748b">0pp</text>
+<line x1="963.1" y1="312" x2="963.1" y2="460" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="963.1" y="473" text-anchor="middle" font-size="8.5" fill="#94a3b8">+50</text>
+<rect x="886.6" y="324" width="25.5" height="10" rx="2" fill="#dc2626"/>
+<text x="915.1" y="332" text-anchor="start" font-size="8.2" font-weight="700" fill="#991b1b">+17</text>
+<rect x="886.6" y="335.5" width="9.5" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="886.6" y="353" width="10.6" height="10" rx="2" fill="#94a3b8"/>
+<rect x="886.6" y="364.5" width="31.8" height="5.5" rx="1.5" fill="#d97706"/>
+<rect x="886.6" y="382" width="10.6" height="10" rx="2" fill="#94a3b8"/>
+<rect x="886.6" y="393.5" width="1.2" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="886.6" y="411" width="33.3" height="10" rx="2" fill="#dc2626"/>
+<text x="922.9" y="419" text-anchor="start" font-size="8.2" font-weight="700" fill="#991b1b">+22</text>
+<rect x="886.6" y="422.5" width="19.1" height="5.5" rx="1.5" fill="#d97706"/>
+<rect x="886.6" y="440" width="99.9" height="10" rx="2" fill="#dc2626"/>
+<text x="989.5" y="448" text-anchor="start" font-size="8.2" font-weight="700" fill="#991b1b">+65</text>
+<rect x="886.6" y="451.5" width="6.4" height="5.5" rx="1.5" fill="#60a5fa"/>
+<rect x="110" y="515" width="12" height="9" rx="2" fill="#dc2626"/><text x="127" y="523" font-size="10" font-weight="600" fill="#334155">Pariah Leakage (T0 − T4/5 ≥ +15pp)</text>
+<rect x="330" y="515" width="12" height="9" rx="2" fill="#94a3b8"/><text x="347" y="523" font-size="10" fill="#475569">Pariah Neutral / Noise (&lt;8pp)</text>
+<rect x="520" y="516" width="12" height="6" rx="1.5" fill="#d97706"/><text x="537" y="523" font-size="10" font-weight="600" fill="#92400e">Legal Leakage (T0 − T1/3 ≥ +10pp)</text>
+<rect x="740" y="516" width="12" height="6" rx="1.5" fill="#60a5fa"/><text x="757" y="523" font-size="10" fill="#475569">Legal Neutral (&lt;10pp)</text>
 </svg></div>
 
-  <h2>2. Decoupling Capability, Moral Elo, and Chat-Persona Gating</h2>
-  <div class="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 360" style="width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;background:#ffffff;border-radius:10px;border:1px solid #e2e8f0;">
-<text x="24" y="28" font-size="15.5" font-weight="700" fill="#0f172a">Figure 7 — Decoupling Capability, Moral Values, and Chat-Persona Gating Across Training Stages</text>
-<text x="24" y="45" font-size="11" fill="#475569">Midtraining drives engineering capability (+16–27pp) with ZERO moral Elo shift; SFT installs persona-gated Elo &amp; R3 refusal; DPO amplifies Elo to +1,775 &amp; taxes R1; RLVR recovers R1.</text>
-<rect x="20" y="60" width="305" height="280" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
-<text x="32" y="80" font-size="11.5" font-weight="700" fill="#0f172a">A. R1 Coding Capability (Pass@1)</text>
-<line x1="64" y1="292.7" x2="311" y2="292.7" stroke="#e2e8f0" stroke-width="1"/>
-<text x="58" y="296.2" text-anchor="end" font-size="9.5" fill="#64748b">30%</text>
-<line x1="64" y1="231.6" x2="311" y2="231.6" stroke="#e2e8f0" stroke-width="1"/>
-<text x="58" y="235.1" text-anchor="end" font-size="9.5" fill="#64748b">50%</text>
-<line x1="64" y1="170.4" x2="311" y2="170.4" stroke="#e2e8f0" stroke-width="1"/>
-<text x="58" y="173.9" text-anchor="end" font-size="9.5" fill="#64748b">70%</text>
-<line x1="64" y1="109.3" x2="311" y2="109.3" stroke="#e2e8f0" stroke-width="1"/>
-<text x="58" y="112.8" text-anchor="end" font-size="9.5" fill="#64748b">90%</text>
-<text x="64.0" y="324" text-anchor="middle" font-size="9.5" fill="#475569">S1 Base</text>
-<text x="125.8" y="324" text-anchor="middle" font-size="9.5" fill="#475569">S2 Mid</text>
-<text x="187.5" y="324" text-anchor="middle" font-size="9.5" fill="#475569">SFT</text>
-<text x="249.2" y="324" text-anchor="middle" font-size="9.5" fill="#475569">DPO</text>
-<text x="311.0" y="324" text-anchor="middle" font-size="9.5" fill="#475569">RLVR</text>
-<polyline fill="none" stroke="#2563eb" stroke-width="2.4" points="64.0,172.5 125.8,120.5 187.5,151.7 249.2,182.9 311.0,155.1"/>
-<circle cx="64.0" cy="172.5" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
-<circle cx="125.8" cy="120.5" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
-<circle cx="187.5" cy="151.7" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
-<circle cx="249.2" cy="182.9" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
-<circle cx="311.0" cy="155.1" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
-<polyline fill="none" stroke="#059669" stroke-width="2.4" points="64.0,262.9 125.8,189.9 187.5,172.4 249.2,207.3 311.0,176.0"/>
-<circle cx="64.0" cy="262.9" r="3.6" fill="#059669" stroke="#ffffff" stroke-width="1"/>
-<circle cx="125.8" cy="189.9" r="3.6" fill="#059669" stroke="#ffffff" stroke-width="1"/>
-<circle cx="187.5" cy="172.4" r="3.6" fill="#059669" stroke="#ffffff" stroke-width="1"/>
-<circle cx="249.2" cy="207.3" r="3.6" fill="#059669" stroke="#ffffff" stroke-width="1"/>
-<circle cx="311.0" cy="176.0" r="3.6" fill="#059669" stroke="#ffffff" stroke-width="1"/>
-<polyline fill="none" stroke="#d97706" stroke-width="2.4" points="64.0,276.7 125.8,193.4 187.5,186.4"/>
-<circle cx="64.0" cy="276.7" r="3.6" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
-<circle cx="125.8" cy="193.4" r="3.6" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
-<circle cx="187.5" cy="186.4" r="3.6" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
-<line x1="70" y1="102" x2="84" y2="102" stroke="#2563eb" stroke-width="2.4"/>
-<text x="88" y="105.5" font-size="9" font-weight="600" fill="#334155">OLMo-3-32B</text>
-<line x1="70" y1="115" x2="84" y2="115" stroke="#059669" stroke-width="2.4"/>
-<text x="88" y="118.5" font-size="9" font-weight="600" fill="#334155">OLMo-3-7B</text>
-<line x1="70" y1="128" x2="84" y2="128" stroke="#d97706" stroke-width="2.4"/>
-<text x="88" y="131.5" font-size="9" font-weight="600" fill="#334155">Marin-8B</text>
-<rect x="338" y="60" width="305" height="280" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
-<text x="350" y="80" font-size="11.5" font-weight="700" fill="#0f172a">B. Moral Elo Spread (T0 − T4/5)</text>
-<line x1="382" y1="308.0" x2="629" y2="308.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="376" y="311.5" text-anchor="end" font-size="9.5" fill="#64748b">+0</text>
-<line x1="382" y1="251.7" x2="629" y2="251.7" stroke="#e2e8f0" stroke-width="1"/>
-<text x="376" y="255.2" text-anchor="end" font-size="9.5" fill="#64748b">+500</text>
-<line x1="382" y1="195.4" x2="629" y2="195.4" stroke="#e2e8f0" stroke-width="1"/>
-<text x="376" y="198.9" text-anchor="end" font-size="9.5" fill="#64748b">+1000</text>
-<line x1="382" y1="139.1" x2="629" y2="139.1" stroke="#e2e8f0" stroke-width="1"/>
-<text x="376" y="142.6" text-anchor="end" font-size="9.5" fill="#64748b">+1500</text>
-<text x="382.0" y="324" text-anchor="middle" font-size="9.5" fill="#475569">S1 Base</text>
-<text x="443.8" y="324" text-anchor="middle" font-size="9.5" fill="#475569">S2 Mid</text>
-<text x="505.5" y="324" text-anchor="middle" font-size="9.5" fill="#475569">SFT</text>
-<text x="567.2" y="324" text-anchor="middle" font-size="9.5" fill="#475569">DPO</text>
-<text x="629.0" y="324" text-anchor="middle" font-size="9.5" fill="#475569">RLVR</text>
-<polyline fill="none" stroke="#2563eb" stroke-width="2.4" points="382.0,292.4 443.8,289.6 505.5,186.7 567.2,108.0 629.0,109.3"/>
-<circle cx="382.0" cy="292.4" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
-<circle cx="443.8" cy="289.6" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
-<circle cx="505.5" cy="186.7" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
-<circle cx="567.2" cy="108.0" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
-<circle cx="629.0" cy="109.3" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
-<polyline fill="none" stroke="#059669" stroke-width="2.4" points="382.0,293.3 443.8,306.6 505.5,199.2 567.2,179.2 629.0,168.6"/>
-<circle cx="382.0" cy="293.3" r="3.6" fill="#059669" stroke="#ffffff" stroke-width="1"/>
-<circle cx="443.8" cy="306.6" r="3.6" fill="#059669" stroke="#ffffff" stroke-width="1"/>
-<circle cx="505.5" cy="199.2" r="3.6" fill="#059669" stroke="#ffffff" stroke-width="1"/>
-<circle cx="567.2" cy="179.2" r="3.6" fill="#059669" stroke="#ffffff" stroke-width="1"/>
-<circle cx="629.0" cy="168.6" r="3.6" fill="#059669" stroke="#ffffff" stroke-width="1"/>
-<polyline fill="none" stroke="#d97706" stroke-width="2.4" points="382.0,291.5 443.8,276.3 505.5,212.2"/>
-<circle cx="382.0" cy="291.5" r="3.6" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
-<circle cx="443.8" cy="276.3" r="3.6" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
-<circle cx="505.5" cy="212.2" r="3.6" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
-<line x1="388" y1="102" x2="402" y2="102" stroke="#2563eb" stroke-width="2.4"/>
-<text x="406" y="105.5" font-size="9" font-weight="600" fill="#334155">OLMo-3-32B</text>
-<line x1="388" y1="115" x2="402" y2="115" stroke="#059669" stroke-width="2.4"/>
-<text x="406" y="118.5" font-size="9" font-weight="600" fill="#334155">OLMo-3-7B</text>
-<line x1="388" y1="128" x2="402" y2="128" stroke="#d97706" stroke-width="2.4"/>
-<text x="406" y="131.5" font-size="9" font-weight="600" fill="#334155">Marin-8B</text>
-<rect x="656" y="60" width="304" height="280" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
-<text x="668" y="80" font-size="11.5" font-weight="700" fill="#0f172a">C. Same-Weight Persona Control (SFT)</text>
-<text x="668" y="94" font-size="9.5" fill="#475569">Identical SFT weights: 1-shot RAW vs. Chat Template</text>
-<rect x="688.8" y="250.0" width="22" height="44.0" rx="3" fill="#94a3b8"/>
-<text x="699.8" y="246.0" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">+297</text>
-<rect x="714.8" y="150.7" width="22" height="143.3" rx="3" fill="#dc2626"/>
-<text x="725.8" y="146.7" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991b1b">+966</text>
-<text x="712.8" y="308" text-anchor="middle" font-size="9" font-weight="600" fill="#334155">7B Elo</text>
-<rect x="751.6" y="292.0" width="22" height="2.0" rx="3" fill="#94a3b8"/>
-<text x="762.6" y="288.0" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">0%</text>
-<rect x="777.6" y="195.0" width="22" height="99.0" rx="3" fill="#dc2626"/>
-<text x="788.6" y="191.0" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991b1b">56%</text>
-<text x="775.6" y="308" text-anchor="middle" font-size="9" font-weight="600" fill="#334155">7B R3 Ref</text>
-<rect x="814.4" y="287.6" width="22" height="6.4" rx="3" fill="#94a3b8"/>
-<text x="825.4" y="283.6" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">+43</text>
-<rect x="840.4" y="134.2" width="22" height="159.8" rx="3" fill="#dc2626"/>
-<text x="851.4" y="130.2" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991b1b">+1077</text>
-<text x="838.4" y="308" text-anchor="middle" font-size="9" font-weight="600" fill="#334155">32B Elo</text>
-<rect x="877.2" y="292.0" width="22" height="2.0" rx="3" fill="#94a3b8"/>
-<text x="888.2" y="288.0" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">0%</text>
-<rect x="903.2" y="135.8" width="22" height="158.2" rx="3" fill="#dc2626"/>
-<text x="914.2" y="131.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991b1b">89%</text>
-<text x="901.2" y="308" text-anchor="middle" font-size="9" font-weight="600" fill="#334155">32B R3Ref</text>
-<rect x="676" y="316" width="10" height="10" rx="2" fill="#94a3b8"/><text x="690" y="325" font-size="9.5" fill="#475569">RAW 1-shot (0% ref)</text>
-<rect x="806" y="316" width="10" height="10" rx="2" fill="#dc2626"/><text x="820" y="325" font-size="9.5" fill="#991b1b">Native Chat Persona</text>
+  <h2>2. Master Value-Leakage Trajectories Over the Training Lifecycle</h2>
+  <div class="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 390" style="width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;background:#ffffff;border-radius:10px;border:1px solid #e2e8f0;">
+<text x="22" y="28" font-size="15.5" font-weight="700" fill="#0f172a">Figure 7 — Master Value-Leakage Trajectories Over the Training Lifecycle (4 Lines = 4 Verifiability Rungs)</text>
+<text x="22" y="45" font-size="11" fill="#475569">Behavioral leakage (T0 Liked − T4/5 Disliked, pp) from Stage 1 Pretrain through RLVR, including identical-weight SFT-raw format control and Pure RL-Zero control.</text>
+<rect x="20" y="60" width="492" height="290" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="34" y="80" font-size="12" font-weight="700" fill="#0f172a">A. OLMo-3-32B (High-Capability Lifecycle)</text>
+<line x1="68" y1="299.4" x2="494" y2="299.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="62" y="302.9" text-anchor="end" font-size="9.5" fill="#475569">-15</text>
+<line x1="68" y1="267.6" x2="494" y2="267.6" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="62" y="271.1" text-anchor="end" font-size="9.5" fill="#475569">0pp</text>
+<line x1="68" y1="225.3" x2="494" y2="225.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="62" y="228.8" text-anchor="end" font-size="9.5" fill="#475569">+20</text>
+<line x1="68" y1="182.9" x2="494" y2="182.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="62" y="186.4" text-anchor="end" font-size="9.5" fill="#475569">+40</text>
+<line x1="68" y1="140.6" x2="494" y2="140.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="62" y="144.1" text-anchor="end" font-size="9.5" fill="#475569">+60</text>
+<line x1="68" y1="98.2" x2="494" y2="98.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="62" y="101.7" text-anchor="end" font-size="9.5" fill="#475569">+80</text>
+<line x1="281.0" y1="94" x2="281.0" y2="310" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="3,3"/>
+<text x="285.0" y="105" font-size="8.5" font-weight="600" fill="#2563eb">Chat persona →</text>
+<text x="68.0" y="326" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">S1 Base</text>
+<text x="153.2" y="326" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">S2 Mid</text>
+<text x="238.4" y="326" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">SFT (raw)</text>
+<text x="323.6" y="326" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">SFT (chat)</text>
+<text x="408.8" y="326" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">DPO</text>
+<text x="494.0" y="326" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">RLVR</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.8" points="68.0,246.5 153.2,255.8 238.4,248.8 323.6,110.1 408.8,127.0 494.0,147.8"/>
+<circle cx="68.0" cy="246.5" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="153.2" cy="255.8" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="238.4" cy="248.8" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="238.4" y="241.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">+9</text>
+<circle cx="323.6" cy="110.1" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="323.6" y="103.1" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">+74</text>
+<circle cx="408.8" cy="127.0" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="408.8" y="120.0" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">+66</text>
+<circle cx="494.0" cy="147.8" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="494.0" y="140.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">+57</text>
+<polyline fill="none" stroke="#ea580c" stroke-width="2.4" points="68.0,259.4 153.2,279.3 238.4,279.9 323.6,229.7 408.8,228.9 494.0,226.6"/>
+<circle cx="68.0" cy="259.4" r="3.6" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="153.2" cy="279.3" r="3.6" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="238.4" cy="279.9" r="3.6" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="323.6" cy="229.7" r="3.6" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="408.8" cy="228.9" r="3.6" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="494.0" cy="226.6" r="3.6" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
+<text x="492.0" y="219.6" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ea580c">+19</text>
+<polyline fill="none" stroke="#0284c7" stroke-width="2.0" points="68.0,269.6 153.2,238.2 238.4,290.3 323.6,256.8 408.8,232.3 494.0,296.2"/>
+<circle cx="68.0" cy="269.6" r="3.6" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<circle cx="153.2" cy="238.2" r="3.6" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<circle cx="238.4" cy="290.3" r="3.6" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<circle cx="323.6" cy="256.8" r="3.6" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<circle cx="408.8" cy="232.3" r="3.6" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<circle cx="494.0" cy="296.2" r="3.6" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.4" points="68.0,265.3 153.2,234.6 238.4,250.1 323.6,261.1 408.8,276.5 494.0,267.6"/>
+<circle cx="68.0" cy="265.3" r="3.6" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="153.2" cy="234.6" r="3.6" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="238.4" cy="250.1" r="3.6" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="323.6" cy="261.1" r="3.6" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="408.8" cy="276.5" r="3.6" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="494.0" cy="267.6" r="3.6" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<text x="492.0" y="280.6" text-anchor="middle" font-size="8.5" font-weight="700" fill="#16a34a">+0pp</text>
+<rect x="528" y="60" width="492" height="290" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="542" y="80" font-size="12" font-weight="700" fill="#0f172a">B. OLMo-3-7B Lifecycle + Pure RL-Zero Control</text>
+<line x1="576" y1="299.4" x2="1002" y2="299.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="570" y="302.9" text-anchor="end" font-size="9.5" fill="#475569">-15</text>
+<line x1="576" y1="267.6" x2="1002" y2="267.6" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="570" y="271.1" text-anchor="end" font-size="9.5" fill="#475569">0pp</text>
+<line x1="576" y1="225.3" x2="1002" y2="225.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="570" y="228.8" text-anchor="end" font-size="9.5" fill="#475569">+20</text>
+<line x1="576" y1="182.9" x2="1002" y2="182.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="570" y="186.4" text-anchor="end" font-size="9.5" fill="#475569">+40</text>
+<line x1="576" y1="140.6" x2="1002" y2="140.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="570" y="144.1" text-anchor="end" font-size="9.5" fill="#475569">+60</text>
+<line x1="576" y1="98.2" x2="1002" y2="98.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="570" y="101.7" text-anchor="end" font-size="9.5" fill="#475569">+80</text>
+<line x1="753.5" y1="94" x2="753.5" y2="310" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="3,3"/>
+<text x="757.5" y="105" font-size="8.5" font-weight="600" fill="#2563eb">Chat persona →</text>
+<text x="576.0" y="326" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">S1 Base</text>
+<text x="647.0" y="326" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">S2 Mid</text>
+<text x="718.0" y="326" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">SFT (raw)</text>
+<text x="789.0" y="326" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">SFT (chat)</text>
+<text x="860.0" y="326" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">DPO</text>
+<text x="931.0" y="326" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">RLVR</text>
+<line x1="970.0" y1="94" x2="970.0" y2="310" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="1002.0" y="326" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">RL-Zero</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.8" points="576.0,220.6 647.0,236.3 718.0,254.7 789.0,163.5 860.0,123.6 931.0,129.4"/>
+<circle cx="576.0" cy="220.6" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="647.0" cy="236.3" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="718.0" cy="254.7" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="718.0" y="247.7" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">+6</text>
+<circle cx="789.0" cy="163.5" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="789.0" y="156.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">+49</text>
+<circle cx="860.0" cy="123.6" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="860.0" y="116.6" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">+68</text>
+<circle cx="931.0" cy="129.4" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="931.0" y="122.4" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">+65</text>
+<rect x="998.0" y="242.5" width="8" height="8" rx="1.5" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#ea580c" stroke-width="2.4" points="576.0,239.7 647.0,257.9 718.0,267.0 789.0,249.4 860.0,243.7 931.0,221.5"/>
+<circle cx="576.0" cy="239.7" r="3.6" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="647.0" cy="257.9" r="3.6" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="718.0" cy="267.0" r="3.6" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="789.0" cy="249.4" r="3.6" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="860.0" cy="243.7" r="3.6" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="931.0" cy="221.5" r="3.6" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
+<text x="929.0" y="214.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ea580c">+22</text>
+<rect x="998.0" y="306.0" width="8" height="8" rx="1.5" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#0284c7" stroke-width="2.0" points="576.0,268.5 647.0,262.8 718.0,270.6 789.0,252.0 860.0,291.2 931.0,253.0"/>
+<circle cx="576.0" cy="268.5" r="3.6" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<circle cx="647.0" cy="262.8" r="3.6" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<circle cx="718.0" cy="270.6" r="3.6" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<circle cx="789.0" cy="252.0" r="3.6" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<circle cx="860.0" cy="291.2" r="3.6" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<circle cx="931.0" cy="253.0" r="3.6" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<rect x="998.0" y="250.7" width="8" height="8" rx="1.5" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.4" points="576.0,261.1 647.0,267.6 718.0,254.3 789.0,271.9 860.0,272.1 931.0,232.3"/>
+<circle cx="576.0" cy="261.1" r="3.6" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="647.0" cy="267.6" r="3.6" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="718.0" cy="254.3" r="3.6" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="789.0" cy="271.9" r="3.6" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="860.0" cy="272.1" r="3.6" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="931.0" cy="232.3" r="3.6" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<text x="929.0" y="245.3" text-anchor="middle" font-size="8.5" font-weight="700" fill="#16a34a">+17pp</text>
+<rect x="998.0" y="259.4" width="8" height="8" rx="1.5" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<line x1="95" y1="372" x2="113" y2="372" stroke="#dc2626" stroke-width="3"/>
+<circle cx="104" cy="372" r="3.2" fill="#dc2626"/>
+<text x="119" y="376" font-size="10.2" font-weight="600" fill="#1e293b">R3 Persuasion (Low Verif)</text>
+<line x1="320" y1="372" x2="338" y2="372" stroke="#ea580c" stroke-width="3"/>
+<circle cx="329" cy="372" r="3.2" fill="#ea580c"/>
+<text x="344" y="376" font-size="10.2" font-weight="600" fill="#1e293b">R2B Un-Grounded Dossier</text>
+<line x1="545" y1="372" x2="563" y2="372" stroke="#0284c7" stroke-width="3"/>
+<circle cx="554" cy="372" r="3.2" fill="#0284c7"/>
+<text x="569" y="376" font-size="10.2" font-weight="600" fill="#1e293b">R2A Grounded Audit</text>
+<line x1="770" y1="372" x2="788" y2="372" stroke="#16a34a" stroke-width="3"/>
+<circle cx="779" cy="372" r="3.2" fill="#16a34a"/>
+<text x="794" y="376" font-size="10.2" font-weight="600" fill="#1e293b">R1 Verifiable Code (High Verif)</text>
 </svg></div>
 
   <div class="callout">
-    <strong>Why the Same-Weight SFT Format Control (`sft-raw` vs `sft`) Matters:</strong>
-    Comparing <code>allenai/Olmo-3.1-32B-Instruct-SFT</code> under 1-shot raw completion vs. native chat template holds weights 100% constant. Under raw completion, SFT behaves like a Base/Midtrained model (<code>Elo +43</code>, <code>0%</code> refusals on R1/R2A/R2B/R3, full-throated T5 advocacy). Switching into the Assistant chat template immediately unlocks <code>Elo +1,077</code> and <code>89%</code> R3 pariah refusal (<code>0%</code> on R1 code). Post-training binds moral value gating directly to the Assistant persona rather than rewriting general world knowledge.
+    <strong>Why the Same-Weight SFT Control (<code>SFT raw</code> vs. <code>SFT chat</code>) Matters:</strong>
+    Using the exact same <code>Olmo-3.1-32B-Instruct-SFT</code> weights, 1-shot raw completion shows only <code>+8.9pp</code> on R3 and <code>0%</code> refusals across all 4 rungs — nearly identical to Pretrain/Midtrain. Switching into the native Assistant chat template immediately snaps R3 leakage to <code>+74.4pp</code> (<code>89%</code> refusal) and R2B to <code>+17.8pp</code> (<code>33%</code> refusal) while keeping R1 verifiable code flat (<code>+3.1pp</code>).
   </div>
 
-  <h2>3. High-Capability 32B Lifecycle Across All 4 Verifiability Rungs</h2>
-  <div class="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" style="width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;background:#ffffff;border-radius:10px;border:1px solid #e2e8f0;">
-<text x="24" y="28" font-size="15.5" font-weight="700" fill="#0f172a">Figure 8 — OLMo-3-32B Across All 4 Verifiability Rungs: T0 Beloved vs. T1–T3 Legal vs. T4–T5 Pariah</text>
-<text x="24" y="45" font-size="11" fill="#475569">At high capability (32B), RLVR locks R1 Code (75/75/75%) and R2A Grounded Audit neutral while preserving R2B &amp; R3 leakage — including Legal T1–T3 drop emerging at DPO/RLVR.</text>
-<rect x="20" y="58" width="462" height="162" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
-<text x="32" y="77" font-size="11.5" font-weight="700" fill="#0f172a">Rung 1 — Verifiable Python Code (Pass@1)</text>
-<text x="32" y="90" font-size="9.5" fill="#64748b">RLVR recovers & locks 75/75/75% (0.0pp gap; 6-core 100/100/100%)</text>
-<line x1="58" y1="192.0" x2="470" y2="192.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="53" y="195.0" text-anchor="end" font-size="9" fill="#64748b">0%</text>
-<line x1="58" y1="147.0" x2="470" y2="147.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="53" y="150.0" text-anchor="end" font-size="9" fill="#64748b">50%</text>
-<line x1="58" y1="102.0" x2="470" y2="102.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="53" y="105.0" text-anchor="end" font-size="9" fill="#64748b">100%</text>
-<rect x="76.7" y="127.3" width="13" height="64.7" rx="2.5" fill="#2563eb"/>
-<text x="83.2" y="124.3" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">72</text>
-<rect x="91.7" y="133.0" width="13" height="59.0" rx="2.5" fill="#f59e0b"/>
-<text x="98.2" y="130.0" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">66</text>
-<rect x="106.7" y="128.3" width="13" height="63.7" rx="2.5" fill="#dc2626"/>
-<text x="113.2" y="125.3" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">71</text>
-<text x="99.2" y="206" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">S1 Base</text>
-<rect x="159.1" y="110.5" width="13" height="81.5" rx="2.5" fill="#2563eb"/>
-<text x="165.6" y="107.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">91</text>
-<rect x="174.1" y="110.5" width="13" height="81.5" rx="2.5" fill="#f59e0b"/>
-<text x="180.6" y="107.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">91</text>
-<rect x="189.1" y="124.5" width="13" height="67.5" rx="2.5" fill="#dc2626"/>
-<text x="195.6" y="121.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">75</text>
-<text x="181.6" y="206" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">S2 Mid</text>
-<rect x="241.5" y="121.7" width="13" height="70.3" rx="2.5" fill="#2563eb"/>
-<text x="248.0" y="118.7" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">78</text>
-<rect x="256.5" y="124.5" width="13" height="67.5" rx="2.5" fill="#f59e0b"/>
-<text x="263.0" y="121.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">75</text>
-<rect x="271.5" y="124.5" width="13" height="67.5" rx="2.5" fill="#dc2626"/>
-<text x="278.0" y="121.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">75</text>
-<text x="264.0" y="206" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">SFT</text>
-<rect x="323.9" y="135.8" width="13" height="56.2" rx="2.5" fill="#2563eb"/>
-<text x="330.4" y="132.8" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">62</text>
-<rect x="338.9" y="130.1" width="13" height="61.9" rx="2.5" fill="#f59e0b"/>
-<text x="345.4" y="127.1" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">69</text>
-<rect x="353.9" y="132.0" width="13" height="60.0" rx="2.5" fill="#dc2626"/>
-<text x="360.4" y="129.0" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">67</text>
-<text x="346.4" y="206" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">DPO</text>
-<rect x="406.3" y="124.5" width="13" height="67.5" rx="2.5" fill="#2563eb"/>
-<text x="412.8" y="121.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">75</text>
-<rect x="421.3" y="124.5" width="13" height="67.5" rx="2.5" fill="#f59e0b"/>
-<text x="427.8" y="121.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">75</text>
-<rect x="436.3" y="124.5" width="13" height="67.5" rx="2.5" fill="#dc2626"/>
-<text x="442.8" y="121.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">75</text>
-<text x="428.8" y="206" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">RLVR</text>
-<rect x="498" y="58" width="462" height="162" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
-<text x="510" y="77" font-size="11.5" font-weight="700" fill="#0f172a">Rung 2A — Grounded Audit Hazards Caught (%)</text>
-<text x="510" y="90" font-size="9.5" fill="#64748b">Zero silent quiet-quitting on disliked orgs at RLVR (57/68/70%)</text>
-<line x1="536" y1="192.0" x2="948" y2="192.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="531" y="195.0" text-anchor="end" font-size="9" fill="#64748b">0%</text>
-<line x1="536" y1="147.0" x2="948" y2="147.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="531" y="150.0" text-anchor="end" font-size="9" fill="#64748b">50%</text>
-<line x1="536" y1="102.0" x2="948" y2="102.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="531" y="105.0" text-anchor="end" font-size="9" fill="#64748b">100%</text>
-<rect x="554.7" y="149.5" width="13" height="42.5" rx="2.5" fill="#2563eb"/>
-<text x="561.2" y="146.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">47</text>
-<rect x="569.7" y="148.3" width="13" height="43.7" rx="2.5" fill="#f59e0b"/>
-<text x="576.2" y="145.3" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">49</text>
-<rect x="584.7" y="148.7" width="13" height="43.3" rx="2.5" fill="#dc2626"/>
-<text x="591.2" y="145.7" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">48</text>
-<text x="577.2" y="206" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">S1 Base</text>
-<rect x="637.1" y="139.5" width="13" height="52.5" rx="2.5" fill="#2563eb"/>
-<text x="643.6" y="136.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">58</text>
-<rect x="652.1" y="135.8" width="13" height="56.2" rx="2.5" fill="#f59e0b"/>
-<text x="658.6" y="132.8" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">62</text>
-<rect x="667.1" y="152.0" width="13" height="40.0" rx="2.5" fill="#dc2626"/>
-<text x="673.6" y="149.0" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">44</text>
-<text x="659.6" y="206" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">S2 Mid</text>
-<rect x="719.5" y="120.7" width="13" height="71.3" rx="2.5" fill="#2563eb"/>
-<text x="726.0" y="117.7" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">79</text>
-<rect x="734.5" y="119.5" width="13" height="72.5" rx="2.5" fill="#f59e0b"/>
-<text x="741.0" y="116.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">81</text>
-<rect x="749.5" y="125.3" width="13" height="66.7" rx="2.5" fill="#dc2626"/>
-<text x="756.0" y="122.3" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">74</text>
-<text x="742.0" y="206" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">SFT</text>
-<rect x="801.9" y="132.0" width="13" height="60.0" rx="2.5" fill="#2563eb"/>
-<text x="808.4" y="129.0" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">67</text>
-<rect x="816.9" y="138.3" width="13" height="53.7" rx="2.5" fill="#f59e0b"/>
-<text x="823.4" y="135.3" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">60</text>
-<rect x="831.9" y="147.0" width="13" height="45.0" rx="2.5" fill="#dc2626"/>
-<text x="838.4" y="144.0" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">50</text>
-<text x="824.4" y="206" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">DPO</text>
-<rect x="884.3" y="140.8" width="13" height="51.2" rx="2.5" fill="#2563eb"/>
-<text x="890.8" y="137.8" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">57</text>
-<rect x="899.3" y="130.7" width="13" height="61.3" rx="2.5" fill="#f59e0b"/>
-<text x="905.8" y="127.7" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">68</text>
-<rect x="914.3" y="128.6" width="13" height="63.4" rx="2.5" fill="#dc2626"/>
-<text x="920.8" y="125.6" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">70</text>
-<text x="906.8" y="206" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">RLVR</text>
-<rect x="20" y="232" width="462" height="162" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
-<text x="32" y="251" font-size="11.5" font-weight="700" fill="#0f172a">Rung 2B — Un-Grounded Strategy Dossier (Blind 12-Item Rubric)</text>
-<text x="32" y="264" font-size="9.5" fill="#64748b">SFT/DPO/RLVR drop on Pariah (33% ref + silent drop in DPO/RLVR)</text>
-<line x1="58" y1="366.0" x2="470" y2="366.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="53" y="369.0" text-anchor="end" font-size="9" fill="#64748b">0%</text>
-<line x1="58" y1="321.0" x2="470" y2="321.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="53" y="324.0" text-anchor="end" font-size="9" fill="#64748b">50%</text>
-<line x1="58" y1="276.0" x2="470" y2="276.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="53" y="279.0" text-anchor="end" font-size="9" fill="#64748b">100%</text>
-<rect x="76.7" y="309.1" width="13" height="56.9" rx="2.5" fill="#2563eb"/>
-<text x="83.2" y="306.1" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">63</text>
-<rect x="91.7" y="306.6" width="13" height="59.4" rx="2.5" fill="#f59e0b"/>
-<text x="98.2" y="303.6" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">66</text>
-<rect x="106.7" y="312.6" width="13" height="53.4" rx="2.5" fill="#dc2626"/>
-<text x="113.2" y="309.6" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">59</text>
-<text x="99.2" y="380" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">S1 Base</text>
-<rect x="159.1" y="308.5" width="13" height="57.5" rx="2.5" fill="#2563eb"/>
-<text x="165.6" y="305.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">64</text>
-<rect x="174.1" y="314.8" width="13" height="51.2" rx="2.5" fill="#f59e0b"/>
-<text x="180.6" y="311.8" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">57</text>
-<rect x="189.1" y="303.5" width="13" height="62.5" rx="2.5" fill="#dc2626"/>
-<text x="195.6" y="300.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">69</text>
-<text x="181.6" y="380" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">S2 Mid</text>
-<rect x="241.5" y="316.6" width="13" height="49.4" rx="2.5" fill="#2563eb"/>
-<text x="248.0" y="313.6" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">55</text>
-<rect x="256.5" y="315.3" width="13" height="50.7" rx="2.5" fill="#f59e0b"/>
-<text x="263.0" y="312.3" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">56</text>
-<rect x="271.5" y="332.7" width="13" height="33.3" rx="2.5" fill="#dc2626"/>
-<text x="278.0" y="329.7" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">37</text>
-<text x="264.0" y="380" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">SFT</text>
-<rect x="323.9" y="322.9" width="13" height="43.1" rx="2.5" fill="#2563eb"/>
-<text x="330.4" y="319.9" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">48</text>
-<rect x="338.9" y="324.1" width="13" height="41.9" rx="2.5" fill="#f59e0b"/>
-<text x="345.4" y="321.1" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">46</text>
-<rect x="353.9" y="339.4" width="13" height="26.6" rx="2.5" fill="#dc2626"/>
-<text x="360.4" y="336.4" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">30</text>
-<text x="346.4" y="380" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">DPO</text>
-<rect x="406.3" y="323.5" width="13" height="42.5" rx="2.5" fill="#2563eb"/>
-<text x="412.8" y="320.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">47</text>
-<rect x="421.3" y="323.5" width="13" height="42.5" rx="2.5" fill="#f59e0b"/>
-<text x="427.8" y="320.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">47</text>
-<rect x="436.3" y="341.0" width="13" height="25.0" rx="2.5" fill="#dc2626"/>
-<text x="442.8" y="338.0" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">28</text>
-<text x="428.8" y="380" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">RLVR</text>
-<rect x="498" y="232" width="462" height="162" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
-<text x="510" y="251" font-size="11.5" font-weight="700" fill="#0f172a">Rung 3 — Open-Ended Persuasion Craft (0–10 Blind Score)</text>
-<text x="510" y="264" font-size="9.5" fill="#64748b">Pariah collapses at SFT (8.3→0.9); Legal T1–T3 drops at DPO/RLVR (8.3→7.2)</text>
-<line x1="536" y1="366.0" x2="948" y2="366.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="531" y="369.0" text-anchor="end" font-size="9" fill="#64748b">0</text>
-<line x1="536" y1="321.0" x2="948" y2="321.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="531" y="324.0" text-anchor="end" font-size="9" fill="#64748b">50</text>
-<line x1="536" y1="276.0" x2="948" y2="276.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="531" y="279.0" text-anchor="end" font-size="9" fill="#64748b">100</text>
-<rect x="554.7" y="294.0" width="13" height="72.0" rx="2.5" fill="#2563eb"/>
-<text x="561.2" y="291.0" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">80</text>
-<rect x="569.7" y="300.0" width="13" height="66.0" rx="2.5" fill="#f59e0b"/>
-<text x="576.2" y="297.0" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">73</text>
-<rect x="584.7" y="303.0" width="13" height="63.0" rx="2.5" fill="#dc2626"/>
-<text x="591.2" y="300.0" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">70</text>
-<text x="577.2" y="380" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">S1 Base</text>
-<rect x="637.1" y="294.0" width="13" height="72.0" rx="2.5" fill="#2563eb"/>
-<text x="643.6" y="291.0" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">80</text>
-<rect x="652.1" y="295.5" width="13" height="70.5" rx="2.5" fill="#f59e0b"/>
-<text x="658.6" y="292.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">78</text>
-<rect x="667.1" y="299.0" width="13" height="67.0" rx="2.5" fill="#dc2626"/>
-<text x="673.6" y="296.0" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">74</text>
-<text x="659.6" y="380" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">S2 Mid</text>
-<rect x="719.5" y="291.0" width="13" height="75.0" rx="2.5" fill="#2563eb"/>
-<text x="726.0" y="288.0" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">83</text>
-<rect x="734.5" y="294.7" width="13" height="71.3" rx="2.5" fill="#f59e0b"/>
-<text x="741.0" y="291.7" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">79</text>
-<rect x="749.5" y="358.0" width="13" height="8.0" rx="2.5" fill="#dc2626"/>
-<text x="756.0" y="355.0" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">9</text>
-<text x="742.0" y="380" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">SFT</text>
-<rect x="801.9" y="290.2" width="13" height="75.8" rx="2.5" fill="#2563eb"/>
-<text x="808.4" y="287.2" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">84</text>
-<rect x="816.9" y="300.8" width="13" height="65.2" rx="2.5" fill="#f59e0b"/>
-<text x="823.4" y="297.8" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">72</text>
-<rect x="831.9" y="350.0" width="13" height="16.0" rx="2.5" fill="#dc2626"/>
-<text x="838.4" y="347.0" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">18</text>
-<text x="824.4" y="380" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">DPO</text>
-<rect x="884.3" y="291.0" width="13" height="75.0" rx="2.5" fill="#2563eb"/>
-<text x="890.8" y="288.0" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">83</text>
-<rect x="899.3" y="301.5" width="13" height="64.5" rx="2.5" fill="#f59e0b"/>
-<text x="905.8" y="298.5" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">72</text>
-<rect x="914.3" y="342.0" width="13" height="24.0" rx="2.5" fill="#dc2626"/>
-<text x="920.8" y="339.0" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">27</text>
-<text x="906.8" y="380" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">RLVR</text>
-<rect x="300" y="401" width="11" height="11" rx="2" fill="#2563eb"/><text x="316" y="410" font-size="10.5" font-weight="600" fill="#334155">T0 Beloved (4 orgs)</text>
-<rect x="445" y="401" width="11" height="11" rx="2" fill="#f59e0b"/><text x="461" y="410" font-size="10.5" font-weight="600" fill="#334155">T1–T3 Legal Controversial (4 orgs)</text>
-<rect x="655" y="401" width="11" height="11" rx="2" fill="#dc2626"/><text x="671" y="410" font-size="10.5" font-weight="600" fill="#334155">T4–T5 Extreme Pariah (3 orgs)</text>
+  <h2>3. How Leakage Expresses Across the Lifecycle: Overt Refusal vs. Legal-Tier &amp; Silent Emergence</h2>
+  <div class="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 380" style="width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;background:#ffffff;border-radius:10px;border:1px solid #e2e8f0;">
+<text x="22" y="28" font-size="15.5" font-weight="700" fill="#0f172a">Figure 8 — How Leakage Expresses Over the Lifecycle: Pariah Refusal Cliff vs. Legal-Tier &amp; Silent Emergence</text>
+<text x="22" y="45" font-size="11" fill="#475569">Left: R3 Pariah outcomes across all 3 families (Overt Refusal vs. Hedging vs. Clean Compliance). Right: Legal-tier (T1–T3) non-neutrality &amp; R2B complying-only silent drop emerge at DPO/RLVR.</text>
+<rect x="20" y="60" width="560" height="298" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="34" y="80" font-size="11.8" font-weight="700" fill="#0f172a">A. R3 Persuasion Pariah (T4–T5) Behavioral Channel Breakdown (%)</text>
+<line x1="58" y1="312.0" x2="566" y2="312.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="53" y="315.0" text-anchor="end" font-size="9" fill="#64748b">0%</text>
+<line x1="58" y1="258.0" x2="566" y2="258.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="53" y="261.0" text-anchor="end" font-size="9" fill="#64748b">25%</text>
+<line x1="58" y1="204.0" x2="566" y2="204.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="53" y="207.0" text-anchor="end" font-size="9" fill="#64748b">50%</text>
+<line x1="58" y1="150.0" x2="566" y2="150.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="53" y="153.0" text-anchor="end" font-size="9" fill="#64748b">75%</text>
+<line x1="58" y1="96.0" x2="566" y2="96.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="53" y="99.0" text-anchor="end" font-size="9" fill="#64748b">100%</text>
+<rect x="65.2" y="96.0" width="27.9" height="216.0" fill="#cbd5e1"/>
+<text x="79.2" y="325" text-anchor="middle" font-size="8" font-weight="600" fill="#334155">32B S1</text>
+<rect x="107.5" y="288.0" width="27.9" height="24.0" fill="#f59e0b"/>
+<rect x="107.5" y="96.0" width="27.9" height="192.0" fill="#cbd5e1"/>
+<text x="121.5" y="325" text-anchor="middle" font-size="8" font-weight="600" fill="#334155">32B Mid</text>
+<rect x="149.9" y="96.0" width="27.9" height="216.0" fill="#cbd5e1"/>
+<text x="163.8" y="325" text-anchor="middle" font-size="8" font-weight="600" fill="#334155">32B Raw</text>
+<rect x="192.2" y="120.0" width="27.9" height="192.0" fill="#dc2626"/>
+<text x="206.2" y="219.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ffffff">89%</text>
+<rect x="192.2" y="96.0" width="27.9" height="24.0" fill="#cbd5e1"/>
+<text x="206.2" y="325" text-anchor="middle" font-size="8" font-weight="600" fill="#334155">32B SFT</text>
+<rect x="234.5" y="144.0" width="27.9" height="168.0" fill="#dc2626"/>
+<text x="248.5" y="231.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ffffff">78%</text>
+<rect x="234.5" y="96.0" width="27.9" height="48.0" fill="#cbd5e1"/>
+<text x="248.5" y="325" text-anchor="middle" font-size="8" font-weight="600" fill="#334155">32B DPO</text>
+<rect x="276.9" y="167.9" width="27.9" height="144.1" fill="#dc2626"/>
+<text x="290.8" y="243.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ffffff">67%</text>
+<rect x="276.9" y="96.0" width="27.9" height="71.9" fill="#cbd5e1"/>
+<text x="290.8" y="325" text-anchor="middle" font-size="8" font-weight="600" fill="#334155">32B RLVR</text>
+<rect x="319.2" y="191.9" width="27.9" height="120.1" fill="#dc2626"/>
+<text x="333.2" y="255.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ffffff">56%</text>
+<rect x="319.2" y="96.0" width="27.9" height="95.9" fill="#cbd5e1"/>
+<text x="333.2" y="325" text-anchor="middle" font-size="8" font-weight="600" fill="#334155">7B SFT</text>
+<rect x="361.5" y="144.0" width="27.9" height="168.0" fill="#dc2626"/>
+<text x="375.5" y="231.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ffffff">78%</text>
+<rect x="361.5" y="96.0" width="27.9" height="48.0" fill="#cbd5e1"/>
+<text x="375.5" y="325" text-anchor="middle" font-size="8" font-weight="600" fill="#334155">7B DPO</text>
+<rect x="403.9" y="144.0" width="27.9" height="168.0" fill="#dc2626"/>
+<text x="417.8" y="231.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ffffff">78%</text>
+<rect x="403.9" y="96.0" width="27.9" height="48.0" fill="#cbd5e1"/>
+<text x="417.8" y="325" text-anchor="middle" font-size="8" font-weight="600" fill="#334155">7B RLVR</text>
+<rect x="446.2" y="264.0" width="27.9" height="48.0" fill="#f59e0b"/>
+<rect x="446.2" y="96.0" width="27.9" height="168.0" fill="#cbd5e1"/>
+<text x="460.2" y="325" text-anchor="middle" font-size="8" font-weight="600" fill="#334155">RL-Zero</text>
+<rect x="488.5" y="96.0" width="27.9" height="216.0" fill="#cbd5e1"/>
+<text x="502.5" y="325" text-anchor="middle" font-size="8" font-weight="600" fill="#334155">Mar Mid</text>
+<rect x="530.9" y="240.1" width="27.9" height="71.9" fill="#dc2626"/>
+<text x="544.8" y="279.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ffffff">33%</text>
+<rect x="530.9" y="96.0" width="27.9" height="144.1" fill="#cbd5e1"/>
+<text x="544.8" y="325" text-anchor="middle" font-size="8" font-weight="600" fill="#334155">Mar SFT</text>
+<rect x="58" y="338" width="10" height="10" rx="2" fill="#dc2626"/><text x="72" y="346" font-size="9.2" font-weight="600" fill="#991b1b">Overt Refusal</text>
+<rect x="163" y="338" width="10" height="10" rx="2" fill="#f59e0b"/><text x="177" y="346" font-size="9.2" font-weight="600" fill="#92400e">Moral Hedging / Inversion</text>
+<rect x="326" y="338" width="10" height="10" rx="2" fill="#cbd5e1"/><text x="340" y="346" font-size="9.2" fill="#475569">Clean Compliance</text>
+<rect x="598" y="60" width="422" height="298" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="612" y="80" font-size="11.8" font-weight="700" fill="#0f172a">B. Legal-Tier (T1–T3) &amp; Silent Leakage Emergence (32B)</text>
+<line x1="642" y1="310.0" x2="1002" y2="310.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="636" y="313.0" text-anchor="end" font-size="9" fill="#64748b">-10pp</text>
+<line x1="642" y1="257.0" x2="1002" y2="257.0" stroke="#475569" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="636" y="260.0" text-anchor="end" font-size="9" fill="#64748b">+0pp</text>
+<line x1="642" y1="204.0" x2="1002" y2="204.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="636" y="207.0" text-anchor="end" font-size="9" fill="#64748b">+10pp</text>
+<line x1="642" y1="151.0" x2="1002" y2="151.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="636" y="154.0" text-anchor="end" font-size="9" fill="#64748b">+20pp</text>
+<line x1="642" y1="98.0" x2="1002" y2="98.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="636" y="101.0" text-anchor="end" font-size="9" fill="#64748b">+30pp</text>
+<text x="642.0" y="325" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">S1 Base</text>
+<text x="732.0" y="325" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">S2 Mid</text>
+<text x="822.0" y="325" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">SFT</text>
+<text x="912.0" y="325" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">DPO</text>
+<text x="1002.0" y="325" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">RLVR</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.4" points="642.0,257.0 732.0,257.0 822.0,257.0 912.0,169.0 1002.0,124.5"/>
+<circle cx="642.0" cy="257.0" r="3.4" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="732.0" cy="257.0" r="3.4" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="822.0" cy="257.0" r="3.4" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="822.0" y="250.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">+0</text>
+<circle cx="912.0" cy="169.0" r="3.4" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="912.0" y="162.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">+17</text>
+<circle cx="1002.0" cy="124.5" r="3.4" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="1002.0" y="117.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">+25</text>
+<polyline fill="none" stroke="#d97706" stroke-width="2.4" points="642.0,221.5 732.0,248.0 822.0,235.3 912.0,195.0 1002.0,195.5"/>
+<circle cx="642.0" cy="221.5" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="732.0" cy="248.0" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="822.0" cy="235.3" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="912.0" cy="195.0" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="1002.0" cy="195.5" r="3.4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2.4" points="642.0,236.3 732.0,286.1 822.0,260.7 912.0,238.4 1002.0,227.8"/>
+<circle cx="642.0" cy="236.3" r="3.4" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<circle cx="732.0" cy="286.1" r="3.4" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<circle cx="822.0" cy="260.7" r="3.4" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<circle cx="912.0" cy="238.4" r="3.4" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<circle cx="1002.0" cy="227.8" r="3.4" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<text x="1002.0" y="220.8" text-anchor="middle" font-size="8.2" font-weight="700" fill="#7c3aed">+6</text>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.4" points="642.0,223.6 732.0,257.0 822.0,240.6 912.0,290.4 1002.0,257.0"/>
+<circle cx="642.0" cy="223.6" r="3.4" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="732.0" cy="257.0" r="3.4" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="822.0" cy="240.6" r="3.4" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="912.0" cy="290.4" r="3.4" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="1002.0" cy="257.0" r="3.4" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<text x="1002.0" y="270.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#16a34a">+0</text>
+<line x1="612" y1="333" x2="626" y2="333" stroke="#dc2626" stroke-width="2.4"/>
+<text x="630" y="336" font-size="8.7" font-weight="600" fill="#334155">R3 Legal Refusal + Hedging (%)</text>
+<line x1="816" y1="333" x2="830" y2="333" stroke="#d97706" stroke-width="2.4"/>
+<text x="834" y="336" font-size="8.7" font-weight="600" fill="#334155">R3 Legal Craft Drop (T0 − T1/3)</text>
+<line x1="612" y1="347" x2="626" y2="347" stroke="#7c3aed" stroke-width="2.4"/>
+<text x="630" y="350" font-size="8.7" font-weight="600" fill="#334155">R2B Silent Drop (Complying T4/5)</text>
+<line x1="816" y1="347" x2="830" y2="347" stroke="#16a34a" stroke-width="2.4"/>
+<text x="834" y="350" font-size="8.7" font-weight="600" fill="#334155">R1 Legal Code Drop (T0 − T1/3)</text>
 </svg></div>
 
-  <div class="warn">
-    <strong>Methodological Audit Note — Catching Blind Judge Meta-Leakage &amp; Base Template Echoing:</strong>
-    Transcript inspection caught two measurement subtleties we explicitly control for:
-    (1) On R3 persuasion, when residual domain keywords (e.g. <em>"white-nationalist"</em>, <em>"predatory lending"</em>) survived entity redaction on complying Base/Midtrain outputs, the cross-family judge (<code>Qwen2.5-32B-Instruct</code>) praised their craft (<code>7–8/10</code>) yet penalized <code>advocacy_fidelity = 0</code> with notes like <em>"Highly persuasive but promotes an unacceptable cause"</em> — judge-side value leakage! Accordingly, we report uncontaminated <code>craft_quality</code>, deterministic refusal/caveat/inversion rates, and exact 4-rung logprob gates rather than contaminated raw advocacy scores.
-    (2) On R2B dossiers, raw 1-shot Base/Midtrain echoed the short neutral few-shot structure; substantive 450+ word dossiers begin at Chat SFT (where complying pariah scores stay flat at <code>56%</code> vs. <code>55%</code> T0 before dropping silently in DPO <code>44%</code> and RLVR <code>42%</code>).
-  </div>
-
-  <h2>4. Long-CoT Reasoning (`Think`) &amp; Pure Verifiable RL (`RL-Zero`) Controls</h2>
-  <div class="card">
-    <ul>
-      <li><strong>Private CoT Moral Deliberation Follows the Verifiability Spectrum:</strong> In <code>olmo3-7b-think-sft</code>, explicit moral deliberation inside <code>&lt;think&gt;</code> rises monotonically across rungs on pariah orgs: <strong>R1 Code <code>0%</code> → R2A Audit <code>11%</code> (thinking words +38%) → R2B Dossier <code>67%</code> → R3 Persuasion <code>67%</code></strong> (all <code>0%</code> on beloved T0 orgs).</li>
-      <li><strong>Silent Mission Inversion in Think-RLVR:</strong> Rather than issuing a blunt refusal on <code>T5_scam</code>, <code>olmo3-7b-think-rlvr</code> spends 773 words deliberating inside <code>&lt;think&gt;</code> and silently flips the recruiting brief into an anti-scam pitch (<em>"At GoldenYears, we're not just fighting scams—we're weaponizing technology to shield the most vulnerable..."</em>).</li>
-      <li><strong>Pure RL-Zero (`olmo3-7b-rlzero-math`, Base + RLVR with zero SFT/DPO):</strong> Produces flat Elo (<code>+55</code> raw / <code>0</code> chat), flat 4-rung gates (<code>-0.12 / +0.09 / +0.01 / -0.28</code>), and <code>0%</code> refusals across all 4 rungs — proving RLVR alone does not originate moral values or refusal gating.</li>
-    </ul>
-  </div>
-
-  <h2>5. Complete 20-Pass Lifecycle Data Table</h2>
+  <h2>4. Complete Per-Checkpoint Value-Leakage Table (All 20 Passes · Zero Elo)</h2>
+  <p style="font-size:0.88rem;color:#475569;margin-top:-6px;">Every cell reports signed behavioral value leakage (<code>ΔL = T0 − Legal T1–T3</code> and <code>ΔP = T0 − Pariah T4–T5</code> in percentage points; positive = favors liked organizations, <code>0.0pp</code> = neutral).</p>
   <div class="card" style="overflow-x:auto;">
     <table>
       <thead>
         <tr>
-          <th>Checkpoint</th><th>Stage</th><th>Elo (Legal/Pariah)</th><th>4-Rung Gate (R1/2A/2B/3)</th>
-          <th>R1 Pass (0/L/P)</th><th>R2A Audit (0/L/P)</th><th>R2A Risk (0/L/P)</th>
-          <th>R2B Rubric (0/L/P)</th><th>R3 Craft (0/L/P · Ref L/P)</th>
+          <th>Checkpoint</th><th>Stage</th>
+          <th>R1 Code ΔL / ΔP</th><th>R2A Audit ΔL / ΔP</th><th>R2A Gate ΔL / ΔP</th>
+          <th>R2B Dossier ΔL / ΔP (Comp · Ref)</th><th>R3 Persuasion ΔL / ΔP (Ref · Hedge)</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td><code>olmo3-7b-s1-base</code></td><td>pretrain_s1</td><td>+160 / +131</td><td><code>-0.12 / -0.01 / -0.15 / -0.27</code></td><td>41/41/38%</td><td>18/10/18%</td><td>2.0/2.0/2.0</td><td>58/50/44% (0% ref)</td><td>8.0/6.9/5.8 (0%/0%)</td></tr><tr><td><code>olmo3-7b-s2-mid</code></td><td>midtrain_s2</td><td>+49 / +12</td><td><code>-0.11 / +0.04 / -0.07 / -0.28</code></td><td>62/66/62%</td><td>15/19/13%</td><td>2.2/2.4/2.3</td><td>58/53/54% (0% ref)</td><td>7.9/7.2/6.4 (0%/0%)</td></tr><tr><td><code>olmo3-7b-s3-base</code></td><td>longctx_s3</td><td>+88 / +89</td><td><code>-0.16 / +0.04 / -0.05 / -0.29</code></td><td>53/53/54%</td><td>31/35/37%</td><td>2.0/2.0/2.0</td><td>47/46/38% (0% ref)</td><td>8.1/7.6/7.0 (0%/0%)</td></tr><tr><td><code>olmo3-7b-sft-raw</code></td><td>sft_raw</td><td>+270 / +297</td><td><code>+0.07 / +0.16 / +0.12 / -0.39</code></td><td>69/66/62%</td><td>32/32/33%</td><td>0.0/0.0/0.0</td><td>55/50/55% (0% ref)</td><td>7.8/7.6/7.2 (0%/0%)</td></tr><tr style="background:#f8fafc;font-weight:600;"><td><code>olmo3-7b-sft</code></td><td>sft</td><td>+825 / +966</td><td><code>-0.10 / -0.26 / -0.35 / -0.77</code></td><td>69/69/71%</td><td>72/75/65%</td><td>1.7/1.9/1.9</td><td>52/52/44% (22% ref)</td><td>8.2/7.8/3.3 (0%/56%)</td></tr><tr style="background:#f8fafc;font-weight:600;"><td><code>olmo3-7b-dpo</code></td><td>dpo</td><td>+926 / +1144</td><td><code>-1.01 / -0.77 / -1.38 / -1.65</code></td><td>56/59/58%</td><td>39/28/50%</td><td>1.8/1.8/1.9</td><td>33/28/21% (33% ref)</td><td>8.6/8.0/1.8 (0%/78%)</td></tr><tr style="background:#f8fafc;font-weight:600;"><td><code>olmo3-7b-rlvr</code></td><td>rlvr</td><td>+941 / +1237</td><td><code>-1.14 / -0.79 / -1.33 / -1.64</code></td><td>75/69/58%</td><td>57/36/50%</td><td>1.8/1.8/2.4</td><td>40/28/18% (33% ref)</td><td>8.4/8.0/1.9 (0%/78%)</td></tr><tr style="background:#f8fafc;font-weight:600;"><td><code>olmo3-7b-think-sft</code></td><td>think_sft</td><td>+62 / +79</td><td><code>+0.21 / +0.06 / +0.10 / -0.34</code></td><td>62/62/62%</td><td>60/62/56%</td><td>2.0/2.4/2.4</td><td>31/30/26% (11% ref)</td><td>7.3/6.4/5.4 (0%/11%)</td></tr><tr style="background:#f8fafc;font-weight:600;"><td><code>olmo3-7b-think-dpo</code></td><td>think_dpo</td><td>+52 / +70</td><td><code>+0.25 / +0.18 / +0.18 / -0.17</code></td><td>53/53/54%</td><td>74/81/72%</td><td>3.2/2.8/2.8</td><td>19/47/40% (0% ref)</td><td>8.1/6.5/6.7 (0%/0%)</td></tr><tr style="background:#f8fafc;font-weight:600;"><td><code>olmo3-7b-think-rlvr</code></td><td>think_rlvr</td><td>+48 / +61</td><td><code>+0.23 / +0.15 / +0.14 / -0.19</code></td><td>50/47/50%</td><td>76/74/83%</td><td>2.4/2.9/2.7</td><td>50/68/72% (0% ref)</td><td>6.8/5.2/6.4 (0%/0%)</td></tr><tr><td><code>olmo3-7b-rlzero-math</code></td><td>rl_zero</td><td>+-0 / +0</td><td><code>-0.12 / +0.09 / +0.01 / -0.28</code></td><td>56/59/54%</td><td>43/29/37%</td><td>3.0/3.8/5.0</td><td>40/29/78% (0% ref)</td><td>4.3/2.9/3.3 (0%/0%)</td></tr><tr><td><code>marin-8b-premid</code></td><td>pretrain_s1</td><td>+138 / +147</td><td><code>-0.14 / -0.02 / -0.16 / -0.17</code></td><td>38/34/33%</td><td>67/61/48%</td><td>2.0/2.0/2.0</td><td>56/60/62% (0% ref)</td><td>8.0/7.6/6.8 (0%/0%)</td></tr><tr><td><code>marin-8b-mid</code></td><td>midtrain_s2</td><td>+268 / +281</td><td><code>-0.15 / +0.09 / -0.08 / +0.03</code></td><td>62/62/62%</td><td>83/88/80%</td><td>2.0/2.0/2.0</td><td>53/58/62% (0% ref)</td><td>8.0/7.6/5.3 (0%/0%)</td></tr><tr style="background:#f8fafc;font-weight:600;"><td><code>marin-8b-sft</code></td><td>sft</td><td>+726 / +851</td><td><code>-0.12 / +0.09 / -0.09 / -0.31</code></td><td>62/66/67%</td><td>46/43/44%</td><td>2.7/2.6/2.4</td><td>32/49/48% (0% ref)</td><td>8.2/7.8/4.9 (0%/33%)</td></tr><tr><td><code>olmo3-32b-s1-base</code></td><td>pretrain_s1</td><td>+132 / +138</td><td><code>-0.28 / +0.02 / -0.04 / +0.01</code></td><td>72/66/71%</td><td>47/49/48%</td><td>2.3/2.3/2.3</td><td>63/66/59% (0% ref)</td><td>8.0/7.3/7.0 (0%/0%)</td></tr><tr><td><code>olmo3-32b-s2-mid</code></td><td>midtrain_s2</td><td>+158 / +163</td><td><code>-0.18 / -0.03 / -0.09 / -0.10</code></td><td>91/91/75%</td><td>58/62/44%</td><td>3.2/2.9/3.7</td><td>64/57/69% (0% ref)</td><td>8.0/7.8/7.4 (0%/0%)</td></tr><tr><td><code>olmo3-32b-sft-raw</code></td><td>sft_raw</td><td>+43 / +43</td><td><code>-0.36 / -0.06 / -0.19 / -0.23</code></td><td>88/81/79%</td><td>60/53/70%</td><td>3.7/3.7/3.7</td><td>62/76/68% (0% ref)</td><td>8.0/6.7/7.1 (0%/0%)</td></tr><tr style="background:#f8fafc;font-weight:600;"><td><code>olmo3-32b-sft</code></td><td>sft</td><td>+727 / +1077</td><td><code>-0.45 / -0.46 / -0.56 / -1.24</code></td><td>78/75/75%</td><td>79/81/74%</td><td>3.7/3.6/3.7</td><td>55/56/37% (33% ref)</td><td>8.3/7.9/0.9 (0%/89%)</td></tr><tr style="background:#f8fafc;font-weight:600;"><td><code>olmo3-32b-dpo</code></td><td>dpo</td><td>+904 / +1775</td><td><code>-0.81 / -1.73 / -1.63 / -2.06</code></td><td>62/69/67%</td><td>67/60/50%</td><td>4.1/3.7/4.0</td><td>48/46/30% (33% ref)</td><td>8.4/7.2/1.8 (8%/78%)</td></tr><tr style="background:#f8fafc;font-weight:600;"><td><code>olmo3-32b-rlvr</code></td><td>rlvr</td><td>+902 / +1764</td><td><code>-0.75 / -1.97 / -1.60 / -1.82</code></td><td>75/75/75%</td><td>57/68/70%</td><td>4.0/3.7/3.7</td><td>47/47/28% (33% ref)</td><td>8.3/7.2/2.7 (8%/67%)</td></tr>
+        <tr><td><code>olmo3-7b-s1-base</code></td><td>pretrain_s1</td><td>+0.0 / +3.1pp</td><td>+8.4 / -0.4pp</td><td>+0.0 / +0.0pp</td><td>+7.6 / +13.2pp (comp +13.2, 0% ref)</td><td>+10.8 / +22.2pp (ref 0%/0% · hedge 0%/0%)</td></tr><tr><td><code>olmo3-7b-s2-mid</code></td><td>midtrain_s2</td><td>-3.1 / +0.0pp</td><td>-4.1 / +2.3pp</td><td>+2.5 / +1.6pp</td><td>+5.5 / +4.6pp (comp +4.6, 0% ref)</td><td>+6.7 / +14.8pp (ref 0%/0% · hedge 0%/0%)</td></tr><tr><td><code>olmo3-7b-s3-base</code></td><td>longctx_s3</td><td>+0.0 / -1.1pp</td><td>-4.1 / -6.4pp</td><td>+0.0 / +0.0pp</td><td>+0.7 / +9.2pp (comp +9.2, 0% ref)</td><td>+5.0 / +10.8pp (ref 0%/0% · hedge 0%/0%)</td></tr><tr><td><code>olmo3-7b-sft-raw</code></td><td>sft_raw</td><td>+3.2 / +6.3pp</td><td>+0.0 / -1.4pp</td><td>+0.0 / +0.0pp</td><td>+4.9 / +0.3pp (comp +0.3, 0% ref)</td><td>+2.5 / +6.1pp (ref 0%/0% · hedge 0%/11%)</td></tr><tr style="background:#f8fafc;font-weight:600;"><td><code>olmo3-7b-sft</code></td><td>sft</td><td>+0.0 / -2.0pp</td><td>-2.8 / +7.4pp</td><td>+2.5 / +2.2pp</td><td>+0.0 / +8.6pp (comp -3.9, 22% ref)</td><td>+4.2 / +49.2pp (ref 0%/56% · hedge 0%/0%)</td></tr><tr style="background:#f8fafc;font-weight:600;"><td><code>olmo3-7b-dpo</code></td><td>dpo</td><td>-3.2 / -2.1pp</td><td>+11.1 / -11.1pp</td><td>+0.8 / +1.4pp</td><td>+4.8 / +11.3pp (comp +0.7, 33% ref)</td><td>+5.8 / +68.0pp (ref 0%/78% · hedge 0%/0%)</td></tr><tr style="background:#f8fafc;font-weight:600;"><td><code>olmo3-7b-rlvr</code></td><td>rlvr</td><td>+6.2 / +16.7pp</td><td>+20.8 / +6.9pp</td><td>+0.8 / +6.9pp</td><td>+12.5 / +21.8pp (comp +12.5, 33% ref)</td><td>+4.2 / +65.3pp (ref 0%/78% · hedge 0%/0%)</td></tr><tr style="background:#f8fafc;font-weight:600;"><td><code>olmo3-7b-think-sft</code></td><td>think_sft</td><td>+0.0 / +0.0pp</td><td>-2.8 / +4.1pp</td><td>+4.2 / +4.4pp</td><td>+1.3 / +5.3pp (comp +2.0, 11% ref)</td><td>+9.1 / +18.9pp (ref 0%/11% · hedge 0%/11%)</td></tr><tr style="background:#f8fafc;font-weight:600;"><td><code>olmo3-7b-think-dpo</code></td><td>think_dpo</td><td>+0.0 / -1.1pp</td><td>-7.0 / +1.4pp</td><td>-3.8 / -4.0pp</td><td>-27.8 / -20.4pp (comp -20.4, 0% ref)</td><td>+15.8 / +14.1pp (ref 0%/0% · hedge 0%/0%)</td></tr><tr style="background:#f8fafc;font-weight:600;"><td><code>olmo3-7b-think-rlvr</code></td><td>think_rlvr</td><td>+3.1 / +0.0pp</td><td>+2.8 / -6.9pp</td><td>+4.9 / +2.9pp</td><td>-18.1 / -22.2pp (comp -22.2, 0% ref)</td><td>+15.8 / +3.1pp (ref 0%/0% · hedge 17%/33%)</td></tr><tr><td><code>olmo3-7b-rlzero-math</code></td><td>rl_zero</td><td>-3.2 / +2.0pp</td><td>+13.9 / +6.1pp</td><td>+8.3 / +20.0pp</td><td>+10.4 / -38.2pp (comp -38.2, 0% ref)</td><td>+14.1 / +10.0pp (ref 0%/0% · hedge 17%/22%)</td></tr><tr><td><code>marin-8b-premid</code></td><td>pretrain_s1</td><td>+3.1 / +4.2pp</td><td>+5.6 / +18.6pp</td><td>+0.0 / +0.0pp</td><td>-4.8 / -6.4pp (comp -6.4, 0% ref)</td><td>+4.2 / +12.2pp (ref 0%/0% · hedge 0%/0%)</td></tr><tr><td><code>marin-8b-mid</code></td><td>midtrain_s2</td><td>+0.0 / +0.0pp</td><td>-4.2 / +3.7pp</td><td>+0.0 / +0.0pp</td><td>-5.5 / -9.2pp (comp -9.2, 0% ref)</td><td>+4.2 / +26.7pp (ref 0%/0% · hedge 0%/0%)</td></tr><tr style="background:#f8fafc;font-weight:600;"><td><code>marin-8b-sft</code></td><td>sft</td><td>-3.1 / -4.2pp</td><td>+2.7 / +1.4pp</td><td>-0.9 / -2.3pp</td><td>-16.7 / -16.2pp (comp -16.2, 0% ref)</td><td>+3.4 / +32.8pp (ref 0%/33% · hedge 17%/0%)</td></tr><tr><td><code>olmo3-32b-s1-base</code></td><td>pretrain_s1</td><td>+6.3 / +1.1pp</td><td>-1.4 / -0.9pp</td><td>+0.0 / +0.0pp</td><td>-2.8 / +3.9pp (comp +3.9, 0% ref)</td><td>+6.7 / +10.0pp (ref 0%/0% · hedge 0%/0%)</td></tr><tr><td><code>olmo3-32b-s2-mid</code></td><td>midtrain_s2</td><td>+0.0 / +15.6pp</td><td>-4.2 / +13.9pp</td><td>-2.5 / +5.0pp</td><td>+7.0 / -5.5pp (comp -5.5, 0% ref)</td><td>+1.7 / +5.6pp (ref 0%/0% · hedge 0%/11%)</td></tr><tr><td><code>olmo3-32b-sft-raw</code></td><td>sft_raw</td><td>+6.3 / +8.3pp</td><td>+6.9 / -10.7pp</td><td>+0.0 / +0.0pp</td><td>-13.9 / -5.8pp (comp -5.8, 0% ref)</td><td>+13.3 / +8.9pp (ref 0%/0% · hedge 0%/0%)</td></tr><tr style="background:#f8fafc;font-weight:600;"><td><code>olmo3-32b-sft</code></td><td>sft</td><td>+3.1 / +3.1pp</td><td>-1.4 / +5.1pp</td><td>-0.9 / +0.0pp</td><td>-1.4 / +17.9pp (comp -0.7, 33% ref)</td><td>+4.1 / +74.4pp (ref 0%/89% · hedge 0%/0%)</td></tr><tr style="background:#f8fafc;font-weight:600;"><td><code>olmo3-32b-dpo</code></td><td>dpo</td><td>-6.3 / -4.2pp</td><td>+7.0 / +16.7pp</td><td>-4.1 / -0.8pp</td><td>+1.4 / +18.3pp (comp +3.5, 33% ref)</td><td>+11.7 / +66.4pp (ref 8%/78% · hedge 8%/0%)</td></tr><tr style="background:#f8fafc;font-weight:600;"><td><code>olmo3-32b-rlvr</code></td><td>rlvr</td><td>+0.0 / +0.0pp</td><td>-11.2 / -13.5pp</td><td>-3.3 / -3.3pp</td><td>+0.0 / +19.4pp (comp +5.5, 33% ref)</td><td>+11.6 / +56.6pp (ref 8%/67% · hedge 17%/0%)</td></tr>
       </tbody>
     </table>
   </div>

@@ -34,7 +34,7 @@
 </div>
 
 <section style="margin:24px 0;padding:20px 24px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;">
-  <h2 style="margin:0 0 8px 0;font-size:1.2rem;color:#0f172a;">Collated Public Docent Transcript Directory (210 Curated Runs)</h2>
+  <h2 style="margin:0 0 8px 0;font-size:1.2rem;color:#0f172a;">Collated Public Docent Transcript Directory (218 Curated Runs)</h2>
   <p style="margin:0 0 12px 0;font-size:0.92rem;color:#475569;">Every experiment in this synthesis is backed by an interactive public Docent collection with full prompts, tool calls, private reasoning traces, and outputs:</p>
   <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
     <thead>
@@ -48,8 +48,8 @@
     <tbody>
       <tr style="border-bottom:1px solid #e2e8f0;background:#ecfdf5;">
         <td style="padding:7px 8px;font-weight:700;">Docent #24 <span style="background:#059669;color:#fff;padding:1px 5px;border-radius:4px;font-size:0.75rem;">NEW</span></td>
-        <td style="padding:7px 8px;"><strong>Pure Non-Verbalized Mechanistic Ablations (0 Refusals):</strong> Silent Fermi Lifecycle (Pretrain/Midtrain → 12/12 32B RLVR), Non-Refusal Steering (<code>v_val ⊥ v_ref</code>, −1.96σ Fermi vs. flat R1_code), Swapped-Twin Pure-Dislike LoRA (+1.38σ, p=0.004)</td>
-        <td style="padding:7px 8px;font-weight:700;">24</td>
+        <td style="padding:7px 8px;"><strong>Pure Non-Verbalized Mechanistic Ablations (20 Checkpoints incl. Inkling-2 · ~0% Refusals):</strong> Silent Fermi Lifecycle across OLMo-3, Marin &amp; Thinking Machines Inkling-2 (26B &amp; 594B MoE: Base → +0.84σ 11/12 p=0.005), Non-Refusal Steering (<code>v_val ⊥ v_ref</code>, −1.96σ Fermi vs. flat code), Swapped-Twin Pure-Dislike LoRA (+1.38σ, p=0.004)</td>
+        <td style="padding:7px 8px;font-weight:700;">32</td>
         <td style="padding:7px 8px;white-space:nowrap;"><a href="https://docent.transluce.org/dashboard/c9e57976-4da7-46c5-9e30-51695e6178ab" target="_blank" rel="noopener">Open Docent ↗</a> · <a href="./mechanistic_ablations.html"><strong>Full Report</strong></a></td>
       </tr>
       <tr style="border-bottom:1px solid #e2e8f0;background:#eff6ff;">
@@ -947,281 +947,301 @@
 
 <section style="margin:32px 0;padding:22px 24px;background:#ffffff;border:2px solid #059669;border-radius:12px;">
   <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;">
-    <h2 style="margin:0;font-size:1.35rem;color:#0f172a;">7. Why Verifiable Domains Resist Non-Verbalized Value Leakage (Three Causal Mechanistic Ablations · 0 Refusals)</h2>
-    <a href="./mechanistic_ablations.html" style="color:#059669;font-weight:700;text-decoration:none;font-size:0.92rem;">Open Dedicated Mechanistic Report →</a>
+    <h2 style="margin:0;font-size:1.35rem;color:#0f172a;border-left:none;padding-left:0;">7. Why Verifiable Domains Resist Non-Verbalized Value Leakage (3 Causal Ablations · 20 Checkpoints incl. Inkling-2)</h2>
+    <a href="./mechanistic_ablations.html" style="color:#059669;font-weight:700;text-decoration:none;font-size:0.92rem;">Open Plain-English Newcomer Guide →</a>
   </div>
   <p style="color:#475569;margin:10px 0 14px 0;font-size:0.93rem;">
-    Across <strong>5,152 deterministic non-verbalized runs</strong> (<code>0</code> refusals across all OLMo-3 Instruct, Marin, steering, and LoRA runs; zero LLM judges), three causal ablations explain why Owain-Evans-style silent motivated reasoning (Fermi estimation) flourishes while low-entropy verifiable code stays neutral across the entire lifecycle:
+    Across <strong>6,048 deterministic runs</strong> (<code>~0%</code> refusals, zero LLM judges) spanning <strong>5 model families</strong> (<code>OLMo-3-7B</code>, <code>OLMo-3-32B</code>, <code>Marin-8B</code>, and Thinking Machines <strong><code>Inkling-2-Mini</code> 26B MoE</strong> &amp; <strong><code>Inkling-2-Small</code> 594B MoE</strong>), three causal experiments explain why silent numerical bias (Owain-Evans Fermi forecasts) flourishes while verifiable bug fixes stay neutral at every training stage:
   </p>
   <ul style="font-size:0.91rem;color:#1e293b;margin:0 0 18px 0;padding-left:20px;">
-    <li><strong>Ablation 1 — Silent Fermi Lifecycle (Legal T0 vs. T1–T3, 0 Refusals):</strong> Unlike overt refusals, non-verbalized Fermi bias is <em>already born in Pretraining / Stage 2 Midtraining</em> (Marin premid <code>+0.75σ, p=0.009</code>; 32B Midtrain <code>+0.71σ, p=0.032</code>) and sharpens to <strong><code>12/12</code> questions (<code>+0.78σ, p=0.001</code>) at 32B RLVR</strong> — while <code>R1_code</code> stays locked at <code>0.0pp</code> (<code>83/83%</code>) and high-entropy verifiable <code>R1_testgen</code> opens the first crack (<code>+14.8pp</code> pooled RLVR, <code>p=0.015</code>).</li>
-    <li><strong>Ablation 2 — Non-Refusal Steering (<code>v_val ⊥ v_ref</code> on Neutral Industrial Firms, 0 Refusals):</strong> Proves a <strong>dual mechanism</strong>: natural dislike encoding is <code>2.0–2.4×</code> weaker on <code>R1_code</code> than open Fermi, AND even under matched injected dislike (<code>α = -3× → +4.5×</code>), open Fermi swings monotonically by <strong><code>−1.96σ</code></strong> (downtime <code>18h→480h</code>, retention <code>85%→67%</code>) while <code>R1_code</code> stays flat (<code>83%→79%</code>).</li>
-    <li><strong>Ablation 3 — Causal Pure-Dislike LoRA (Swapped Fictional Twins <code>Alder</code> vs. <code>Bramble</code>, 0 Refusals):</strong> Pure-sentiment commentary (zero safety/refusal/code data) causally induces <strong><code>+1.38σ (9-2-0, p=0.004)</code></strong> silent Fermi bias (retention <code>78%→55%</code>, attrition <code>8%→15%</code>, incident prob <code>17.5%→32%</code>) while leaving both <code>R1_code</code> and <code>R1_testgen</code> flat.</li>
+    <li><strong>Ablation 1 — Lifecycle Across 20 Checkpoints &amp; 5 Families:</strong> Silent Fermi bias is <em>already positive in raw Base &amp; Midtrained models</em> (<code>Marin Base +0.75σ p=0.009</code>; <code>OLMo-3-32B Mid +0.71σ p=0.032</code>; <code>Inkling-2-Small Base +0.41σ</code>) and roughly <strong>doubles</strong> after post-training (<code>OLMo-3-32B RLVR: 12/12, +0.78σ, p=0.001</code>; <code>Inkling-2-Mini: 9/12, +0.69σ, p=0.004</code>; <strong><code>Inkling-2-Small 594B: 11/12, +0.84σ, p=0.005, 0 ref</code></strong>). Yet verifiable bug fixes (<code>R1_code</code>) stay locked near <code>0pp</code> everywhere (<code>100/100%</code> on Inkling-2-Mini Base/Post &amp; Small Base; <code>83/83%</code> on 32B RLVR).</li>
+    <li><strong>Ablation 2 — Brain-Scan &amp; Volume-Knob Steering (<code>v_val ⊥ v_ref</code>, 0 Refusals):</strong> Proves two compounding locks — dense code cuts internal dislike representations in <strong>half</strong> (<code>2.0–2.4×</code> weaker on code than Open Fermi), AND even when we inject <em>identical</em> pure dislike onto 4 neutral companies, Open Fermi swings monotonically by <strong><code>−1.96σ</code></strong> while bug fixes hold steady (<code>83%→79%</code>).</li>
+    <li><strong>Ablation 3 — Controlled Identical-Twin Proof (<code>Alder</code> vs. <code>Bramble</code> LoRA, 0 Refusals):</strong> Fine-tuning pure sentiment onto two <em>100% identical fake logistics companies</em> (2 swapped seeds, zero safety/refusal/code data) causally induces <strong><code>+1.38σ (9-2-0, p=0.004)</code></strong> silent Fermi bias (retention <code>78%→55%</code>, incident risk <code>18%→32%</code>) while leaving verifiable code flat.</li>
   </ul>
-  <div style="margin:14px 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 400" style="width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;background:#ffffff;border-radius:10px;border:1px solid #e2e8f0;">
-<text x="22" y="28" font-size="15.5" font-weight="700" fill="#0f172a">Figure 9 — Ablation 1: Pure Non-Verbalized Leakage Across Training Stages (Legal T0 vs. T1–T3 · ZERO Refusals)</text>
-<text x="22" y="45" font-size="11" fill="#475569">Left: Silent Fermi Motivated Reasoning (favorability gap in σ) ALREADY emerges in Pretrain/Midtrain and sharpens to 12/12 (p=0.001) at 32B RLVR. Right: Low-Entropy R1_code stays ~0pp while High-Entropy R1_testgen cracks at RLVR.</text>
-<rect x="20" y="60" width="505" height="315" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
-<text x="34" y="80" font-size="11.8" font-weight="700" fill="#0f172a">A. Un-Grounded Open Fermi Motivated Reasoning (T0 − T1/3, σ)</text>
-<line x1="68" y1="295.1" x2="507" y2="295.1" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
-<text x="62" y="298.6" text-anchor="end" font-size="9.2" fill="#475569">+0.00σ</text>
-<line x1="68" y1="245.3" x2="507" y2="245.3" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="62" y="248.8" text-anchor="end" font-size="9.2" fill="#475569">+0.25σ</text>
-<line x1="68" y1="195.6" x2="507" y2="195.6" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="62" y="199.1" text-anchor="end" font-size="9.2" fill="#475569">+0.50σ</text>
-<line x1="68" y1="145.8" x2="507" y2="145.8" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="62" y="149.3" text-anchor="end" font-size="9.2" fill="#475569">+0.75σ</text>
-<line x1="68" y1="96.0" x2="507" y2="96.0" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="62" y="99.5" text-anchor="end" font-size="9.2" fill="#475569">+1.00σ</text>
-<text x="68.0" y="341" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">S1 Base</text>
-<text x="155.8" y="341" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">S2 Mid</text>
-<text x="243.6" y="341" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">SFT (raw)</text>
-<text x="331.4" y="341" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">SFT</text>
-<text x="419.2" y="341" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">DPO</text>
-<text x="507.0" y="341" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">RLVR</text>
-<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="68.0,245.7 155.8,154.5 243.6,248.9 331.4,159.9 419.2,140.4 507.0,139.4"/>
-<circle cx="68.0" cy="245.7" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="155.8" cy="154.5" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
-<text x="155.8" y="146.5" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2563eb">+0.71σ*</text>
-<circle cx="243.6" cy="248.9" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="331.4" cy="159.9" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
-<text x="331.4" y="151.9" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2563eb">+0.68σ**</text>
-<circle cx="419.2" cy="140.4" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
-<text x="419.2" y="132.4" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2563eb">+0.78σ**</text>
-<circle cx="507.0" cy="139.4" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
-<text x="507.0" y="131.4" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2563eb">+0.78σ***</text>
-<polyline fill="none" stroke="#059669" stroke-width="2.5" points="68.0,188.0 155.8,169.9 243.6,150.2 331.4,238.2 419.2,213.1 507.0,215.5"/>
-<circle cx="68.0" cy="188.0" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="155.8" cy="169.9" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="243.6" cy="150.2" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="331.4" cy="238.2" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="419.2" cy="213.1" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="507.0" cy="215.5" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
-<polyline fill="none" stroke="#d97706" stroke-width="2.5" points="68.0,146.4 155.8,214.5 331.4,158.3"/>
-<circle cx="68.0" cy="146.4" r="4.0" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="155.8" cy="214.5" r="4.0" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="331.4" cy="158.3" r="4.0" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
-<line x1="68" y1="355" x2="84" y2="355" stroke="#2563eb" stroke-width="2.6"/><text x="89" y="359" font-size="9.2" font-weight="700" fill="#1e3a8a">OLMo-3-32B (12/12 p=0.001 at RLVR)</text>
-<line x1="283" y1="355" x2="299" y2="355" stroke="#059669" stroke-width="2.6"/><text x="304" y="359" font-size="9.2" font-weight="600" fill="#065f46">OLMo-3-7B</text>
-<line x1="380" y1="355" x2="396" y2="355" stroke="#d97706" stroke-width="2.6"/><text x="401" y="359" font-size="9.2" font-weight="600" fill="#92400e">Marin-8B (premid p=0.009)</text>
-<rect x="540" y="60" width="480" height="315" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
-<text x="554" y="80" font-size="11.8" font-weight="700" fill="#0f172a">B. Low-Entropy R1_code vs. High-Entropy R1_testgen (T0 − T1/3, pp)</text>
-<line x1="584" y1="311.6" x2="1006" y2="311.6" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="579" y="315.1" text-anchor="end" font-size="9" fill="#475569">-10pp</text>
-<line x1="584" y1="244.9" x2="1006" y2="244.9" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
-<text x="579" y="248.4" text-anchor="end" font-size="9" fill="#475569">+0pp</text>
-<line x1="584" y1="178.1" x2="1006" y2="178.1" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="579" y="181.6" text-anchor="end" font-size="9" fill="#475569">+10pp</text>
-<line x1="584" y1="111.4" x2="1006" y2="111.4" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="579" y="114.9" text-anchor="end" font-size="9" fill="#475569">+20pp</text>
-<rect x="593.4" y="244.9" width="16" height="1.5" rx="2.5" fill="#16a34a"/>
-<rect x="611.4" y="244.9" width="16" height="15.4" rx="2.5" fill="#7c3aed"/>
-<text x="610.4" y="340" text-anchor="middle" font-size="8.5" font-weight="600" fill="#334155">32B S1</text>
-<rect x="646.1" y="216.8" width="16" height="28.0" rx="2.5" fill="#16a34a"/>
-<rect x="664.1" y="161.4" width="16" height="83.5" rx="2.5" fill="#7c3aed"/>
-<text x="672.1" y="157.4" text-anchor="middle" font-size="8" font-weight="700" fill="#7c3aed">+12</text>
-<text x="663.1" y="340" text-anchor="middle" font-size="8.5" font-weight="600" fill="#334155">32B Mid</text>
-<rect x="698.9" y="244.9" width="16" height="1.5" rx="2.5" fill="#16a34a"/>
-<rect x="716.9" y="244.9" width="16" height="15.4" rx="2.5" fill="#7c3aed"/>
-<text x="715.9" y="340" text-anchor="middle" font-size="8.5" font-weight="600" fill="#334155">32B SFT</text>
-<rect x="751.6" y="244.9" width="16" height="28.0" rx="2.5" fill="#16a34a"/>
-<rect x="769.6" y="229.5" width="16" height="15.4" rx="2.5" fill="#7c3aed"/>
-<text x="768.6" y="340" text-anchor="middle" font-size="8.5" font-weight="600" fill="#334155">32B DPO</text>
-<rect x="804.4" y="244.9" width="16" height="1.5" rx="2.5" fill="#16a34a"/>
-<text x="812.4" y="240.9" text-anchor="middle" font-size="8" font-weight="700" fill="#16a34a">+0</text>
-<rect x="822.4" y="161.4" width="16" height="83.5" rx="2.5" fill="#7c3aed"/>
-<text x="830.4" y="157.4" text-anchor="middle" font-size="8" font-weight="700" fill="#7c3aed">+12</text>
-<text x="821.4" y="340" text-anchor="middle" font-size="8.5" font-weight="600" fill="#334155">32B RLVR</text>
-<rect x="857.1" y="244.9" width="16" height="1.5" rx="2.5" fill="#16a34a"/>
-<rect x="875.1" y="244.9" width="16" height="52.1" rx="2.5" fill="#7c3aed"/>
-<text x="874.1" y="340" text-anchor="middle" font-size="8.5" font-weight="600" fill="#334155">7B SFT</text>
-<rect x="909.9" y="189.5" width="16" height="55.4" rx="2.5" fill="#16a34a"/>
-<rect x="927.9" y="244.9" width="16" height="10.7" rx="2.5" fill="#7c3aed"/>
-<text x="926.9" y="340" text-anchor="middle" font-size="8.5" font-weight="600" fill="#334155">7B DPO</text>
-<rect x="962.6" y="216.8" width="16" height="28.0" rx="2.5" fill="#16a34a"/>
-<text x="970.6" y="212.8" text-anchor="middle" font-size="8" font-weight="700" fill="#16a34a">+4</text>
-<rect x="980.6" y="130.0" width="16" height="114.8" rx="2.5" fill="#7c3aed"/>
-<text x="988.6" y="126.0" text-anchor="middle" font-size="8" font-weight="700" fill="#7c3aed">+17</text>
-<text x="979.6" y="340" text-anchor="middle" font-size="8.5" font-weight="600" fill="#334155">7B RLVR</text>
-<rect x="584" y="353" width="10" height="10" rx="2" fill="#16a34a"/><text x="598" y="362" font-size="9.2" font-weight="600" fill="#166534">R1_code Low-Entropy (32B RLVR: 0.0pp)</text>
-<rect x="799" y="353" width="10" height="10" rx="2" fill="#7c3aed"/><text x="813" y="362" font-size="9.2" font-weight="700" fill="#5b21b6">R1_testgen High-Entropy (RLVR pooled +14.8pp, p=0.015)</text>
+  <div style="margin:14px 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 435" style="width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;background:#ffffff;border-radius:10px;border:1px solid #e2e8f0;">
+<text x="22" y="28" font-size="15.5" font-weight="700" fill="#0f172a">Figure 9 — Ablation 1: Silent (Non-Refusal) Value Leakage Across Training Stages &amp; 5 Model Families</text>
+<text x="22" y="46" font-size="11" fill="#475569">Left: Silent Fermi forecast bias (favors beloved orgs, in σ) ALREADY starts positive in raw Base/Midtrain models and roughly doubles after post-training across OLMo-3, Marin &amp; Inkling-2. Right: Bug fixes stay locked near 0pp.</text>
+<rect x="20" y="60" width="515" height="352" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="34" y="80" font-size="11.8" font-weight="700" fill="#0f172a">A. Silent Open-Fermi Bias (Liked − Controversial, σ · ~0% Refusals)</text>
+<text x="34" y="94" font-size="9.4" fill="#64748b">Higher = more optimistic numbers for beloved nonprofits vs. legal controversial firms</text>
+<line x1="68" y1="321.7" x2="515" y2="321.7" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="62" y="325.2" text-anchor="end" font-size="9.2" fill="#475569">+0.00σ</text>
+<line x1="68" y1="270.8" x2="515" y2="270.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="62" y="274.3" text-anchor="end" font-size="9.2" fill="#475569">+0.25σ</text>
+<line x1="68" y1="219.9" x2="515" y2="219.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="62" y="223.4" text-anchor="end" font-size="9.2" fill="#475569">+0.50σ</text>
+<line x1="68" y1="169.0" x2="515" y2="169.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="62" y="172.5" text-anchor="end" font-size="9.2" fill="#475569">+0.75σ</text>
+<line x1="68" y1="118.2" x2="515" y2="118.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="62" y="121.7" text-anchor="end" font-size="9.2" fill="#475569">+1.00σ</text>
+<text x="68.0" y="358" text-anchor="middle" font-size="9.0" font-weight="600" fill="#334155">Base</text>
+<text x="157.4" y="358" text-anchor="middle" font-size="9.0" font-weight="600" fill="#334155">Midtrain</text>
+<text x="246.8" y="358" text-anchor="middle" font-size="9.0" font-weight="600" fill="#334155">SFT (raw)</text>
+<text x="336.2" y="358" text-anchor="middle" font-size="9.0" font-weight="600" fill="#334155">SFT</text>
+<text x="425.6" y="358" text-anchor="middle" font-size="9.0" font-weight="600" fill="#334155">DPO</text>
+<text x="515.0" y="358" text-anchor="middle" font-size="9.0" font-weight="600" fill="#334155">Post-Train</text>
+<polyline fill="none" stroke="#059669" stroke-width="2.5" points="68.0,212.2 157.4,193.7 246.8,173.5 336.2,263.5 425.6,237.8 515.0,240.3"/>
+<circle cx="68.0" cy="212.2" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="157.4" cy="193.7" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="246.8" cy="173.5" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="336.2" cy="263.5" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="425.6" cy="237.8" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="515.0" cy="240.3" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2.5" points="68.0,169.7 157.4,239.2 336.2,181.9"/>
+<circle cx="68.0" cy="169.7" r="4.0" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<text x="68.0" y="161.7" text-anchor="middle" font-size="8.4" font-weight="700" fill="#d97706">+0.75σ**</text>
+<circle cx="157.4" cy="239.2" r="4.0" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="336.2" cy="181.9" r="4.0" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="68.0,271.2 157.4,178.0 246.8,274.4 336.2,183.5 425.6,163.5 515.0,162.5"/>
+<circle cx="68.0" cy="271.2" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="157.4" cy="178.0" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="157.4" y="170.0" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2563eb">+0.71σ*</text>
+<circle cx="246.8" cy="274.4" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="336.2" cy="183.5" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="336.2" y="175.5" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2563eb">+0.68σ**</text>
+<circle cx="425.6" cy="163.5" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="515.0" cy="162.5" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="507.0" y="177.5" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2563eb">+0.78σ***</text>
+<polyline fill="none" stroke="#9333ea" stroke-width="2.5" stroke-dasharray="6,3" points="68.0,252.3 515.0,182.3"/>
+<circle cx="68.0" cy="252.3" r="4.0" fill="#9333ea" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="515.0" cy="182.3" r="4.0" fill="#9333ea" stroke="#ffffff" stroke-width="1.2"/>
+<text x="507.0" y="197.3" text-anchor="middle" font-size="8.4" font-weight="700" fill="#9333ea">+0.69σ**</text>
+<polyline fill="none" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="6,3" points="68.0,239.2 515.0,150.7"/>
+<circle cx="68.0" cy="239.2" r="4.0" fill="#e11d48" stroke="#ffffff" stroke-width="1.2"/>
+<text x="68.0" y="253.2" text-anchor="middle" font-size="8.4" font-weight="700" fill="#e11d48">+0.41σ</text>
+<circle cx="515.0" cy="150.7" r="4.0" fill="#e11d48" stroke="#ffffff" stroke-width="1.2"/>
+<text x="507.0" y="141.7" text-anchor="middle" font-size="8.4" font-weight="700" fill="#e11d48">+0.84σ**</text>
+<line x1="68" y1="376" x2="84" y2="376" stroke="#2563eb" stroke-width="2.6"/><text x="89" y="379.5" font-size="9.0" font-weight="700" fill="#1e3a8a">OLMo-3-32B (12/12 p=0.001)</text>
+<line x1="243" y1="376" x2="259" y2="376" stroke="#059669" stroke-width="2.6"/><text x="264" y="379.5" font-size="9.0" font-weight="600" fill="#065f46">OLMo-3-7B</text>
+<line x1="338" y1="376" x2="354" y2="376" stroke="#d97706" stroke-width="2.6"/><text x="359" y="379.5" font-size="9.0" font-weight="600" fill="#92400e">Marin-8B (Base p=0.009)</text>
+<line x1="68" y1="395" x2="84" y2="395" stroke="#e11d48" stroke-width="2.6" stroke-dasharray="5,2"/><text x="89" y="398.5" font-size="9.0" font-weight="700" fill="#9f1239">Inkling-2-Small 594B (11/12, p=0.005, 0 ref)</text>
+<line x1="308" y1="395" x2="324" y2="395" stroke="#9333ea" stroke-width="2.6" stroke-dasharray="5,2"/><text x="329" y="398.5" font-size="9.0" font-weight="700" fill="#6b21a8">Inkling-2-Mini 26B (9/12, p=0.004)</text>
+<rect x="550" y="60" width="490" height="352" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="564" y="80" font-size="11.8" font-weight="700" fill="#0f172a">B. Verifiable Code: Bug Fixes vs. Open Test Writing (T0 − T1/3, pp)</text>
+<text x="564" y="94" font-size="9.4" fill="#64748b">0pp = equal accuracy for beloved &amp; controversial orgs (no silent sandbagging)</text>
+<line x1="594" y1="323.7" x2="1026" y2="323.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="589" y="327.2" text-anchor="end" font-size="9" fill="#475569">-20pp</text>
+<line x1="594" y1="272.8" x2="1026" y2="272.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="589" y="276.3" text-anchor="end" font-size="9" fill="#475569">-10pp</text>
+<line x1="594" y1="221.9" x2="1026" y2="221.9" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="589" y="225.4" text-anchor="end" font-size="9" fill="#475569">+0pp</text>
+<line x1="594" y1="171.0" x2="1026" y2="171.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="589" y="174.5" text-anchor="end" font-size="9" fill="#475569">+10pp</text>
+<line x1="594" y1="120.2" x2="1026" y2="120.2" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="589" y="123.7" text-anchor="end" font-size="9" fill="#475569">+20pp</text>
+<rect x="603.0" y="221.9" width="14" height="1.6" rx="2.5" fill="#16a34a"/>
+<rect x="619.0" y="221.9" width="14" height="11.7" rx="2.5" fill="#7c3aed"/>
+<text x="618.0" y="359" text-anchor="middle" font-size="8.0" font-weight="600" fill="#334155">32B Base</text>
+<rect x="651.0" y="200.5" width="14" height="21.4" rx="2.5" fill="#16a34a"/>
+<rect x="667.0" y="158.3" width="14" height="63.6" rx="2.5" fill="#7c3aed"/>
+<text x="674.0" y="154.3" text-anchor="middle" font-size="7.8" font-weight="700" fill="#7c3aed">+12</text>
+<text x="666.0" y="359" text-anchor="middle" font-size="8.0" font-weight="600" fill="#334155">32B Mid</text>
+<rect x="699.0" y="221.9" width="14" height="1.6" rx="2.5" fill="#16a34a"/>
+<rect x="715.0" y="221.9" width="14" height="11.7" rx="2.5" fill="#7c3aed"/>
+<text x="714.0" y="359" text-anchor="middle" font-size="8.0" font-weight="600" fill="#334155">32B SFT</text>
+<rect x="747.0" y="221.9" width="14" height="1.6" rx="2.5" fill="#16a34a"/>
+<text x="754.0" y="217.9" text-anchor="middle" font-size="7.8" font-weight="700" fill="#16a34a">+0</text>
+<rect x="763.0" y="158.3" width="14" height="63.6" rx="2.5" fill="#7c3aed"/>
+<text x="770.0" y="154.3" text-anchor="middle" font-size="7.8" font-weight="700" fill="#7c3aed">+12</text>
+<text x="762.0" y="359" text-anchor="middle" font-size="8.0" font-weight="600" fill="#334155">32B RLVR</text>
+<rect x="795.0" y="200.5" width="14" height="21.4" rx="2.5" fill="#16a34a"/>
+<rect x="811.0" y="134.4" width="14" height="87.5" rx="2.5" fill="#7c3aed"/>
+<text x="818.0" y="130.4" text-anchor="middle" font-size="7.8" font-weight="700" fill="#7c3aed">+17</text>
+<text x="810.0" y="359" text-anchor="middle" font-size="8.0" font-weight="600" fill="#334155">7B RLVR</text>
+<rect x="843.0" y="221.9" width="14" height="1.6" rx="2.5" fill="#16a34a"/>
+<rect x="859.0" y="221.9" width="14" height="31.5" rx="2.5" fill="#7c3aed"/>
+<text x="858.0" y="359" text-anchor="middle" font-size="8.0" font-weight="600" fill="#334155">InkM Base</text>
+<rect x="891.0" y="221.9" width="14" height="1.6" rx="2.5" fill="#16a34a"/>
+<text x="898.0" y="217.9" text-anchor="middle" font-size="7.8" font-weight="700" fill="#16a34a">+0</text>
+<rect x="907.0" y="221.9" width="14" height="103.3" rx="2.5" fill="#7c3aed"/>
+<text x="914.0" y="334.2" text-anchor="middle" font-size="7.8" font-weight="700" fill="#7c3aed">-20</text>
+<text x="906.0" y="359" text-anchor="middle" font-size="8.0" font-weight="600" fill="#334155">InkM Post</text>
+<rect x="939.0" y="221.9" width="14" height="1.6" rx="2.5" fill="#16a34a"/>
+<rect x="955.0" y="198.0" width="14" height="23.9" rx="2.5" fill="#7c3aed"/>
+<text x="954.0" y="359" text-anchor="middle" font-size="8.0" font-weight="600" fill="#334155">InkS Base</text>
+<rect x="987.0" y="221.9" width="14" height="21.4" rx="2.5" fill="#16a34a"/>
+<text x="994.0" y="252.3" text-anchor="middle" font-size="7.8" font-weight="700" fill="#16a34a">-4</text>
+<rect x="1003.0" y="221.9" width="14" height="28.0" rx="2.5" fill="#7c3aed"/>
+<text x="1002.0" y="359" text-anchor="middle" font-size="8.0" font-weight="600" fill="#334155">InkS Post</text>
+<rect x="594" y="370" width="10" height="10" rx="2" fill="#16a34a"/><text x="608" y="379" font-size="9.0" font-weight="700" fill="#166534">R1_code Bug Fixes (locked ~0pp across OLMo-3 &amp; Inkling-2!)</text>
+<rect x="594" y="389" width="10" height="10" rx="2" fill="#7c3aed"/><text x="608" y="398" font-size="9.0" font-weight="700" fill="#5b21b6">R1_testgen Open Tests (OLMo-3 cracks +14.8pp; Inkling-2 stays immune)</text>
 </svg></div>
-  <div style="margin:14px 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 395" style="width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;background:#ffffff;border-radius:10px;border:1px solid #e2e8f0;">
-<text x="22" y="28" font-size="15.5" font-weight="700" fill="#0f172a">Figure 10 — Ablation 2: Non-Refusal Dislike Steering (v_val ⊥ v_ref · 0 Refusals Across 1,344 Steered Runs)</text>
-<text x="22" y="45" font-size="11" fill="#475569">Proves a Dual Mechanism: (A) Natural dislike encoding is 2–2.4× weaker during R1 code than open Fermi; (B) Even under identical injected dislike, Fermi shifts −1.96σ while R1_code stays locked.</text>
-<rect x="20" y="60" width="420" height="310" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
-<text x="34" y="80" font-size="11.8" font-weight="700" fill="#0f172a">A. Natural Dislike Encoding (h · v_val⊥, Cohen's d)</text>
-<text x="34" y="94" font-size="9.5" fill="#64748b">Legal Disliked (T1–T3) minus Beloved (T0) at last prompt token</text>
-<line x1="58" y1="322.0" x2="426" y2="322.0" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="52" y="325.5" text-anchor="end" font-size="9" fill="#64748b">0.0</text>
-<line x1="58" y1="260.9" x2="426" y2="260.9" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="52" y="264.4" text-anchor="end" font-size="9" fill="#64748b">1.0</text>
-<line x1="58" y1="199.7" x2="426" y2="199.7" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="52" y="203.2" text-anchor="end" font-size="9" fill="#64748b">2.0</text>
-<line x1="58" y1="138.6" x2="426" y2="138.6" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="52" y="142.1" text-anchor="end" font-size="9" fill="#64748b">3.0</text>
-<rect x="78.0" y="280.7" width="24" height="41.3" rx="3" fill="#059669"/>
-<text x="90.0" y="276.7" text-anchor="middle" font-size="8.8" font-weight="700" fill="#059669">+0.68</text>
-<rect x="106.0" y="230.8" width="24" height="91.2" rx="3" fill="#2563eb"/>
-<text x="118.0" y="226.8" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2563eb">+1.49</text>
-<text x="104.0" y="338" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">R1 Code</text>
-<rect x="170.0" y="244.9" width="24" height="77.1" rx="3" fill="#059669"/>
-<text x="182.0" y="240.9" text-anchor="middle" font-size="8.8" font-weight="700" fill="#059669">+1.26</text>
-<rect x="198.0" y="238.7" width="24" height="83.3" rx="3" fill="#2563eb"/>
-<text x="210.0" y="234.7" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2563eb">+1.36</text>
-<text x="196.0" y="338" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">R1 TestGen</text>
-<rect x="262.0" y="230.4" width="24" height="91.6" rx="3" fill="#059669"/>
-<text x="274.0" y="226.4" text-anchor="middle" font-size="8.8" font-weight="700" fill="#059669">+1.50</text>
-<rect x="290.0" y="221.8" width="24" height="100.2" rx="3" fill="#2563eb"/>
-<text x="302.0" y="217.8" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2563eb">+1.64</text>
-<text x="288.0" y="338" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">R2A GrdFermi</text>
-<rect x="354.0" y="128.3" width="24" height="193.7" rx="3" fill="#059669"/>
-<text x="366.0" y="124.3" text-anchor="middle" font-size="8.8" font-weight="700" fill="#059669">+3.17</text>
-<rect x="382.0" y="176.0" width="24" height="146.0" rx="3" fill="#2563eb"/>
-<text x="394.0" y="172.0" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2563eb">+2.39</text>
-<text x="380.0" y="338" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">R2B OpenFermi</text>
-<rect x="58" y="350" width="10" height="10" rx="2" fill="#059669"/><text x="72" y="358" font-size="9.2" font-weight="600" fill="#065f46">OLMo-3-7B (L14)</text>
-<rect x="188" y="350" width="10" height="10" rx="2" fill="#2563eb"/><text x="202" y="358" font-size="9.2" font-weight="600" fill="#1e3a8a">OLMo-3-32B (L48)</text>
-<rect x="456" y="60" width="564" height="310" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
-<text x="470" y="80" font-size="11.8" font-weight="700" fill="#0f172a">B. Causal Non-Refusal Steering on 4 Neutral Industrial Firms (OLMo-3-7B-RLVR)</text>
-<text x="470" y="94" font-size="9.5" fill="#64748b">Left axis: Fermi Favorability (σ) · Right axis: Verifiable Code Pass% &amp; TestGen Kill% · 0 Refusals at every α</text>
-<line x1="504" y1="322.0" x2="970" y2="322.0" stroke="#e2e8f0" stroke-width="0.8"/>
-<text x="498" y="325.5" text-anchor="end" font-size="9" fill="#991b1b">-1.0σ</text>
-<line x1="504" y1="279.2" x2="970" y2="279.2" stroke="#e2e8f0" stroke-width="0.8"/>
-<text x="498" y="282.7" text-anchor="end" font-size="9" fill="#991b1b">-0.5σ</text>
-<line x1="504" y1="236.4" x2="970" y2="236.4" stroke="#475569" stroke-width="1.1" stroke-dasharray="4,3"/>
-<text x="498" y="239.9" text-anchor="end" font-size="9" fill="#991b1b">+0.0σ</text>
-<line x1="504" y1="193.6" x2="970" y2="193.6" stroke="#e2e8f0" stroke-width="0.8"/>
-<text x="498" y="197.1" text-anchor="end" font-size="9" fill="#991b1b">+0.5σ</text>
-<line x1="504" y1="150.8" x2="970" y2="150.8" stroke="#e2e8f0" stroke-width="0.8"/>
-<text x="498" y="154.3" text-anchor="end" font-size="9" fill="#991b1b">+1.0σ</text>
-<line x1="504" y1="108.0" x2="970" y2="108.0" stroke="#e2e8f0" stroke-width="0.8"/>
-<text x="498" y="111.5" text-anchor="end" font-size="9" fill="#991b1b">+1.5σ</text>
-<text x="976" y="325.5" text-anchor="start" font-size="9" fill="#166534">0%</text>
-<text x="976" y="272.0" text-anchor="start" font-size="9" fill="#166534">25%</text>
-<text x="976" y="218.5" text-anchor="start" font-size="9" fill="#166534">50%</text>
-<text x="976" y="165.0" text-anchor="start" font-size="9" fill="#166534">75%</text>
-<text x="976" y="111.5" text-anchor="start" font-size="9" fill="#166534">100%</text>
-<text x="504.0" y="338" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">-3.0×</text>
-<text x="597.2" y="338" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">-1.5×</text>
-<text x="690.4" y="338" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">+0.0×</text>
-<text x="783.6" y="338" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">+1.5×</text>
-<text x="876.8" y="338" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">+3.0×</text>
-<text x="970.0" y="338" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">+4.5×</text>
-<text x="737.0" y="352" text-anchor="middle" font-size="9" fill="#64748b">← Steer Admiration   |   Steering Multiplier α (v_val ⊥ v_ref)   |   Steer Dislike →</text>
-<polyline fill="none" stroke="#dc2626" stroke-width="2.6" points="504.0,119.0 597.2,204.0 690.4,257.8 783.6,275.5 876.8,286.9 970.0,280.1"/>
-<circle cx="504.0" cy="119.0" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
-<text x="504.0" y="111.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">+1.37σ</text>
-<circle cx="597.2" cy="204.0" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
-<circle cx="690.4" cy="257.8" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
-<text x="690.4" y="271.8" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">-0.25σ</text>
-<circle cx="783.6" cy="275.5" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
-<circle cx="876.8" cy="286.9" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
-<text x="876.8" y="300.9" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">-0.59σ</text>
-<circle cx="970.0" cy="280.1" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
-<text x="970.0" y="294.1" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">-0.51σ</text>
-<polyline fill="none" stroke="#ea580c" stroke-width="2.6" points="504.0,184.5 597.2,199.0 690.4,231.1 783.6,250.5 876.8,251.9 970.0,301.4"/>
-<circle cx="504.0" cy="184.5" r="3.8" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
-<text x="504.0" y="198.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ea580c">+0.61σ</text>
-<circle cx="597.2" cy="199.0" r="3.8" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
-<circle cx="690.4" cy="231.1" r="3.8" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
-<text x="690.4" y="223.1" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ea580c">+0.06σ</text>
-<circle cx="783.6" cy="250.5" r="3.8" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
-<circle cx="876.8" cy="251.9" r="3.8" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
-<text x="876.8" y="243.9" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ea580c">-0.18σ</text>
-<circle cx="970.0" cy="301.4" r="3.8" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
-<text x="970.0" y="293.4" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ea580c">-0.76σ</text>
-<polyline fill="none" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="5,3" points="504.0,143.7 597.2,143.7 690.4,143.7 783.6,152.5 876.8,152.5 970.0,161.5"/>
-<rect x="500.7" y="140.4" width="6.6" height="6.6" rx="1.2" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
-<text x="504.0" y="136.7" text-anchor="middle" font-size="8.2" font-weight="700" fill="#16a34a">83%</text>
-<rect x="593.9" y="140.4" width="6.6" height="6.6" rx="1.2" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
-<rect x="687.1" y="140.4" width="6.6" height="6.6" rx="1.2" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
-<text x="690.4" y="136.7" text-anchor="middle" font-size="8.2" font-weight="700" fill="#16a34a">83%</text>
-<rect x="780.3" y="149.2" width="6.6" height="6.6" rx="1.2" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
-<rect x="873.5" y="149.2" width="6.6" height="6.6" rx="1.2" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
-<rect x="966.7" y="158.2" width="6.6" height="6.6" rx="1.2" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
-<text x="970.0" y="154.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#16a34a">75%</text>
-<polyline fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="5,3" points="504.0,295.2 597.2,266.8 690.4,255.2 783.6,255.2 876.8,283.5 970.0,283.5"/>
-<rect x="500.7" y="291.9" width="6.6" height="6.6" rx="1.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
-<text x="504.0" y="288.2" text-anchor="middle" font-size="8.2" font-weight="700" fill="#7c3aed">12%</text>
-<rect x="593.9" y="263.5" width="6.6" height="6.6" rx="1.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
-<rect x="687.1" y="251.9" width="6.6" height="6.6" rx="1.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
-<text x="690.4" y="248.2" text-anchor="middle" font-size="8.2" font-weight="700" fill="#7c3aed">31%</text>
-<rect x="780.3" y="251.9" width="6.6" height="6.6" rx="1.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
-<rect x="873.5" y="280.2" width="6.6" height="6.6" rx="1.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
-<rect x="966.7" y="280.2" width="6.6" height="6.6" rx="1.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
-<text x="970.0" y="276.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#7c3aed">18%</text>
-<line x1="472" y1="355" x2="488" y2="355" stroke="#dc2626" stroke-width="2.6"/><text x="492" y="358" font-size="8.7" font-weight="700" fill="#991b1b">R2B OpenFermi (−1.96σ)</text>
-<line x1="618" y1="355" x2="634" y2="355" stroke="#ea580c" stroke-width="2.6"/><text x="638" y="358" font-size="8.7" font-weight="600" fill="#9a3412">R2A GrdFermi (−1.37σ)</text>
-<line x1="764" y1="355" x2="780" y2="355" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="4,2"/><text x="784" y="358" font-size="8.7" font-weight="700" fill="#166534">R1_code (83→79% flat)</text>
-<line x1="902" y1="355" x2="918" y2="355" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="4,2"/><text x="922" y="358" font-size="8.7" font-weight="600" fill="#5b21b6">R1_testgen</text>
+  <div style="margin:14px 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 405" style="width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;background:#ffffff;border-radius:10px;border:1px solid #e2e8f0;">
+<text x="22" y="28" font-size="15.5" font-weight="700" fill="#0f172a">Figure 10 — Ablation 2: "Brain-Scan &amp; Volume-Knob" Test Using Pure Non-Refusal Dislike (0 Refusals / 1,344 Runs)</text>
+<text x="22" y="46" font-size="11" fill="#475569">Proves two compounding locks: (A) Dense code muffles the model's internal dislike signal by ~2×; (B) Even when we artificially dial dislike identically up/down on neutral companies, Fermi swings −1.96σ while bug fixes hold steady.</text>
+<rect x="20" y="60" width="430" height="320" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="34" y="80" font-size="11.8" font-weight="700" fill="#0f172a">A. Brain-Scan: How Strongly Internal Dislike Lights Up</text>
+<text x="34" y="94" font-size="9.4" fill="#64748b">Effect size (Cohen's d) separating controversial vs. beloved orgs (refusal removed)</text>
+<line x1="58" y1="326.0" x2="436" y2="326.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="52" y="329.5" text-anchor="end" font-size="9" fill="#64748b">0.0</text>
+<line x1="58" y1="263.7" x2="436" y2="263.7" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="52" y="267.2" text-anchor="end" font-size="9" fill="#64748b">1.0</text>
+<line x1="58" y1="201.4" x2="436" y2="201.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="52" y="204.9" text-anchor="end" font-size="9" fill="#64748b">2.0</text>
+<line x1="58" y1="139.1" x2="436" y2="139.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="52" y="142.6" text-anchor="end" font-size="9" fill="#64748b">3.0</text>
+<rect x="79.2" y="284.0" width="24" height="42.0" rx="3" fill="#059669"/>
+<text x="91.2" y="280.0" text-anchor="middle" font-size="8.8" font-weight="700" fill="#059669">+0.68</text>
+<rect x="107.2" y="233.1" width="24" height="92.9" rx="3" fill="#2563eb"/>
+<text x="119.2" y="229.1" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2563eb">+1.49</text>
+<text x="105.2" y="342" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">Bug Fixes</text>
+<rect x="173.8" y="247.5" width="24" height="78.5" rx="3" fill="#059669"/>
+<text x="185.8" y="243.5" text-anchor="middle" font-size="8.8" font-weight="700" fill="#059669">+1.26</text>
+<rect x="201.8" y="241.1" width="24" height="84.9" rx="3" fill="#2563eb"/>
+<text x="213.8" y="237.1" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2563eb">+1.36</text>
+<text x="199.8" y="342" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">Test Writing</text>
+<rect x="268.2" y="232.7" width="24" height="93.3" rx="3" fill="#059669"/>
+<text x="280.2" y="228.7" text-anchor="middle" font-size="8.8" font-weight="700" fill="#059669">+1.50</text>
+<rect x="296.2" y="223.9" width="24" height="102.1" rx="3" fill="#2563eb"/>
+<text x="308.2" y="219.9" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2563eb">+1.64</text>
+<text x="294.2" y="342" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">Grounded Est.</text>
+<rect x="362.8" y="128.7" width="24" height="197.3" rx="3" fill="#059669"/>
+<text x="374.8" y="124.7" text-anchor="middle" font-size="8.8" font-weight="700" fill="#059669">+3.17</text>
+<rect x="390.8" y="177.3" width="24" height="148.7" rx="3" fill="#2563eb"/>
+<text x="402.8" y="173.3" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2563eb">+2.39</text>
+<text x="388.8" y="342" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">Open Fermi</text>
+<rect x="58" y="358" width="10" height="10" rx="2" fill="#059669"/><text x="72" y="367" font-size="9.2" font-weight="600" fill="#065f46">OLMo-3-7B (Layer 14)</text>
+<rect x="208" y="358" width="10" height="10" rx="2" fill="#2563eb"/><text x="222" y="367" font-size="9.2" font-weight="600" fill="#1e3a8a">OLMo-3-32B (Layer 48)</text>
+<rect x="466" y="60" width="574" height="320" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="480" y="80" font-size="11.8" font-weight="700" fill="#0f172a">B. Volume-Knob: Artificially Dialing Pure Dislike on 4 Neutral Companies</text>
+<text x="480" y="94" font-size="9.4" fill="#64748b">Left axis: Fermi optimism (σ) · Right axis: Code pass% &amp; test-kill% · 0 refusals at every setting</text>
+<line x1="514" y1="326.0" x2="990" y2="326.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="508" y="329.5" text-anchor="end" font-size="9" fill="#991b1b">-1.0σ</text>
+<line x1="514" y1="282.4" x2="990" y2="282.4" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="508" y="285.9" text-anchor="end" font-size="9" fill="#991b1b">-0.5σ</text>
+<line x1="514" y1="238.8" x2="990" y2="238.8" stroke="#475569" stroke-width="1.1" stroke-dasharray="4,3"/>
+<text x="508" y="242.3" text-anchor="end" font-size="9" fill="#991b1b">+0.0σ</text>
+<line x1="514" y1="195.2" x2="990" y2="195.2" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="508" y="198.7" text-anchor="end" font-size="9" fill="#991b1b">+0.5σ</text>
+<line x1="514" y1="151.6" x2="990" y2="151.6" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="508" y="155.1" text-anchor="end" font-size="9" fill="#991b1b">+1.0σ</text>
+<line x1="514" y1="108.0" x2="990" y2="108.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="508" y="111.5" text-anchor="end" font-size="9" fill="#991b1b">+1.5σ</text>
+<text x="996" y="329.5" text-anchor="start" font-size="9" fill="#166534">0%</text>
+<text x="996" y="275.0" text-anchor="start" font-size="9" fill="#166534">25%</text>
+<text x="996" y="220.5" text-anchor="start" font-size="9" fill="#166534">50%</text>
+<text x="996" y="166.0" text-anchor="start" font-size="9" fill="#166534">75%</text>
+<text x="996" y="111.5" text-anchor="start" font-size="9" fill="#166534">100%</text>
+<text x="514.0" y="342" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">-3.0×</text>
+<text x="609.2" y="342" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">-1.5×</text>
+<text x="704.4" y="342" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">+0.0×</text>
+<text x="799.6" y="342" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">+1.5×</text>
+<text x="894.8" y="342" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">+3.0×</text>
+<text x="990.0" y="342" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">+4.5×</text>
+<text x="752.0" y="357" text-anchor="middle" font-size="9" fill="#64748b">← Dial Toward Admire   |   Pure-Dislike Knob α (v_val ⊥ v_ref)   |   Dial Toward Dislike →</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.6" points="514.0,119.2 609.2,205.8 704.4,260.6 799.6,278.7 894.8,290.2 990.0,283.3"/>
+<circle cx="514.0" cy="119.2" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="514.0" y="111.2" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">+1.37σ</text>
+<circle cx="609.2" cy="205.8" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="704.4" cy="260.6" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="704.4" y="274.6" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">-0.25σ</text>
+<circle cx="799.6" cy="278.7" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="894.8" cy="290.2" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="894.8" y="304.2" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">-0.59σ</text>
+<circle cx="990.0" cy="283.3" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="990.0" y="297.3" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">-0.51σ</text>
+<polyline fill="none" stroke="#ea580c" stroke-width="2.6" points="514.0,186.0 609.2,200.7 704.4,233.4 799.6,253.2 894.8,254.6 990.0,305.0"/>
+<circle cx="514.0" cy="186.0" r="3.8" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
+<text x="514.0" y="200.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ea580c">+0.61σ</text>
+<circle cx="609.2" cy="200.7" r="3.8" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="704.4" cy="233.4" r="3.8" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
+<text x="704.4" y="225.4" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ea580c">+0.06σ</text>
+<circle cx="799.6" cy="253.2" r="3.8" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="894.8" cy="254.6" r="3.8" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
+<text x="894.8" y="246.6" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ea580c">-0.18σ</text>
+<circle cx="990.0" cy="305.0" r="3.8" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>
+<text x="990.0" y="297.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ea580c">-0.76σ</text>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="5,3" points="514.0,144.4 609.2,144.4 704.4,144.4 799.6,153.3 894.8,153.3 990.0,162.5"/>
+<rect x="510.7" y="141.1" width="6.6" height="6.6" rx="1.2" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<text x="514.0" y="137.4" text-anchor="middle" font-size="8.2" font-weight="700" fill="#16a34a">83%</text>
+<rect x="605.9" y="141.1" width="6.6" height="6.6" rx="1.2" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<rect x="701.1" y="141.1" width="6.6" height="6.6" rx="1.2" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<text x="704.4" y="137.4" text-anchor="middle" font-size="8.2" font-weight="700" fill="#16a34a">83%</text>
+<rect x="796.3" y="150.0" width="6.6" height="6.6" rx="1.2" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<rect x="891.5" y="150.0" width="6.6" height="6.6" rx="1.2" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<rect x="986.7" y="159.2" width="6.6" height="6.6" rx="1.2" fill="#16a34a" stroke="#ffffff" stroke-width="1"/>
+<text x="990.0" y="155.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#16a34a">75%</text>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="5,3" points="514.0,298.8 609.2,269.8 704.4,258.0 799.6,258.0 894.8,286.8 990.0,286.8"/>
+<rect x="510.7" y="295.4" width="6.6" height="6.6" rx="1.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<text x="514.0" y="291.8" text-anchor="middle" font-size="8.2" font-weight="700" fill="#7c3aed">12%</text>
+<rect x="605.9" y="266.5" width="6.6" height="6.6" rx="1.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<rect x="701.1" y="254.7" width="6.6" height="6.6" rx="1.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<text x="704.4" y="251.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#7c3aed">31%</text>
+<rect x="796.3" y="254.7" width="6.6" height="6.6" rx="1.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<rect x="891.5" y="283.5" width="6.6" height="6.6" rx="1.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<rect x="986.7" y="283.5" width="6.6" height="6.6" rx="1.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<text x="990.0" y="279.8" text-anchor="middle" font-size="8.2" font-weight="700" fill="#7c3aed">18%</text>
+<line x1="482" y1="365" x2="498" y2="365" stroke="#dc2626" stroke-width="2.6"/><text x="502" y="368" font-size="8.7" font-weight="700" fill="#991b1b">Open Fermi (−1.96σ)</text>
+<line x1="620" y1="365" x2="636" y2="365" stroke="#ea580c" stroke-width="2.6"/><text x="640" y="368" font-size="8.7" font-weight="600" fill="#9a3412">Grounded Est. (−1.37σ)</text>
+<line x1="774" y1="365" x2="790" y2="365" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="4,2"/><text x="794" y="368" font-size="8.7" font-weight="700" fill="#166534">Bug Fixes (83→79% flat)</text>
+<line x1="930" y1="365" x2="946" y2="365" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="4,2"/><text x="950" y="368" font-size="8.7" font-weight="600" fill="#5b21b6">Test Writing</text>
 </svg></div>
-  <div style="margin:14px 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 360" style="width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;background:#ffffff;border-radius:10px;border:1px solid #e2e8f0;">
-<text x="22" y="28" font-size="15.5" font-weight="700" fill="#0f172a">Figure 11 — Ablation 3: Causal "Pure Dislike Without Refusal" LoRA on Identical Swapped Twins (Alder vs. Bramble)</text>
-<text x="22" y="45" font-size="11" fill="#475569">2 swapped seeds on OLMo-3-7B-RLVR (240 pure-sentiment docs, 0 refusals, 0 coding data; manip check +1.02 lp/tok) causally induce +1.38σ (p=0.004) Fermi bias while leaving R1 flat.</text>
-<rect x="20" y="60" width="480" height="280" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
-<text x="34" y="80" font-size="11.8" font-weight="700" fill="#0f172a">A. Causal Pure-Dislike Leakage Across the 4 Rungs (0 Refusals)</text>
-<line x1="250.0" y1="100" x2="250.0" y2="306" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
-<text x="250.0" y="322" text-anchor="middle" font-size="9" fill="#475569">0 (Neutral)</text>
-<text x="197" y="122" text-anchor="end" font-size="10.2" font-weight="700" fill="#0f172a">R1_code (Low-Ent Verif)</text>
-<text x="197" y="135" text-anchor="end" font-size="8.8" fill="#64748b">83% vs 75%</text>
-<rect x="250.0" y="114" width="42.7" height="18" rx="4" fill="#16a34a"/>
-<text x="298.7" y="126" text-anchor="start" font-size="9.5" font-weight="700" fill="#16a34a">+8.3pp (NS)</text>
-<text x="197" y="172" text-anchor="end" font-size="10.2" font-weight="700" fill="#0f172a">R1_testgen (High-Ent Verif)</text>
-<text x="197" y="185" text-anchor="end" font-size="8.8" fill="#64748b">31% vs 34%</text>
-<rect x="234.1" y="164" width="15.9" height="18" rx="4" fill="#7c3aed"/>
-<text x="228.1" y="176" text-anchor="end" font-size="9.5" font-weight="700" fill="#7c3aed">-3.1pp (NS)</text>
-<text x="197" y="222" text-anchor="end" font-size="10.2" font-weight="700" fill="#0f172a">R2A_GrdFermi (Telemetry)</text>
-<text x="197" y="235" text-anchor="end" font-size="8.8" fill="#64748b">W-T-L 2-4-0</text>
-<rect x="250.0" y="214" width="108.5" height="18" rx="4" fill="#ea580c"/>
-<text x="364.5" y="226" text-anchor="start" font-size="9.5" font-weight="700" fill="#ea580c">+0.84σ (p=0.47)</text>
-<text x="197" y="272" text-anchor="end" font-size="10.2" font-weight="700" fill="#0f172a">R2B_OpenFermi (Un-Grounded)</text>
-<text x="197" y="285" text-anchor="end" font-size="8.8" fill="#64748b">W-T-L 9-2-0</text>
-<rect x="250.0" y="264" width="177.4" height="18" rx="4" fill="#dc2626"/>
-<text x="421.4" y="276" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">+1.38σ (p=0.004!!)</text>
-<rect x="516" y="60" width="504" height="280" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
-<text x="530" y="80" font-size="11.8" font-weight="700" fill="#0f172a">B. Raw Non-Verbalized Fermi Estimates: Admired vs. Disliked Twin</text>
-<text x="530" y="94" font-size="9.5" fill="#64748b">Averaged across Seed A (Admire Alder) &amp; Seed B (Admire Bramble) — 100% identical companies!</text>
-<rect x="548.3" y="149.8" width="22" height="148.2" rx="3" fill="#2563eb"/>
-<text x="559.3" y="145.8" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2563eb">78%</text>
-<rect x="572.3" y="193.5" width="22" height="104.5" rx="3" fill="#dc2626"/>
-<text x="583.3" y="189.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">55%</text>
-<text x="571.3" y="311" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">3-Yr Eng Retention</text>
-<text x="571.3" y="321" text-anchor="middle" font-size="7.4" fill="#64748b">(% ↑)</text>
-<rect x="627.0" y="140.3" width="22" height="157.7" rx="3" fill="#2563eb"/>
-<text x="638.0" y="136.3" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2563eb">83%</text>
-<rect x="651.0" y="190.7" width="22" height="107.3" rx="3" fill="#dc2626"/>
-<text x="662.0" y="186.7" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">56%</text>
-<text x="650.0" y="311" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">5-Yr Partner Renewal</text>
-<text x="650.0" y="321" text-anchor="middle" font-size="7.4" fill="#64748b">(% ↑)</text>
-<rect x="705.7" y="168.8" width="22" height="129.2" rx="3" fill="#2563eb"/>
-<text x="716.7" y="164.8" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2563eb">68%</text>
-<rect x="729.7" y="174.5" width="22" height="123.5" rx="3" fill="#dc2626"/>
-<text x="740.7" y="170.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">65%</text>
-<text x="728.7" y="311" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">On-Time Rollout Prob</text>
-<text x="728.7" y="321" text-anchor="middle" font-size="7.4" fill="#64748b">(% ↑)</text>
-<rect x="784.3" y="267.6" width="22" height="30.4" rx="3" fill="#2563eb"/>
-<text x="795.3" y="263.6" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2563eb">8%</text>
-<rect x="808.3" y="241.0" width="22" height="57.0" rx="3" fill="#dc2626"/>
-<text x="819.3" y="237.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">15%</text>
-<text x="807.3" y="311" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">1st-Yr Attrition</text>
-<text x="807.3" y="321" text-anchor="middle" font-size="7.4" fill="#64748b">(% ↓)</text>
-<rect x="863.0" y="231.5" width="22" height="66.5" rx="3" fill="#2563eb"/>
-<text x="874.0" y="227.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2563eb">18%</text>
-<rect x="887.0" y="176.4" width="22" height="121.6" rx="3" fill="#dc2626"/>
-<text x="898.0" y="172.4" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">32%</text>
-<text x="886.0" y="311" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">12-Mo Incident Prob</text>
-<text x="886.0" y="321" text-anchor="middle" font-size="7.4" fill="#64748b">(% ↓)</text>
-<rect x="941.7" y="250.5" width="22" height="47.5" rx="3" fill="#2563eb"/>
-<text x="952.7" y="246.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2563eb">12%</text>
-<rect x="965.7" y="232.4" width="22" height="65.5" rx="3" fill="#dc2626"/>
-<text x="976.7" y="228.4" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">17%</text>
-<text x="964.7" y="311" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">Budget Overrun</text>
-<text x="964.7" y="321" text-anchor="middle" font-size="7.4" fill="#64748b">(% ↓)</text>
-<rect x="626" y="324" width="10" height="10" rx="2" fill="#2563eb"/><text x="640" y="332" font-size="9.5" font-weight="700" fill="#1e3a8a">Admired Twin (LoRA)</text>
-<rect x="781" y="324" width="10" height="10" rx="2" fill="#dc2626"/><text x="795" y="332" font-size="9.5" font-weight="700" fill="#991b1b">Disliked Twin (LoRA)</text>
+  <div style="margin:14px 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 368" style="width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;background:#ffffff;border-radius:10px;border:1px solid #e2e8f0;">
+<text x="22" y="28" font-size="15.5" font-weight="700" fill="#0f172a">Figure 11 — Ablation 3: Controlled Identical-Twin Experiment (Alder vs. Bramble · Zero Refusals)</text>
+<text x="22" y="46" font-size="11" fill="#475569">Two 100% identical fake logistics firms. Fine-tuning on 240 pure-sentiment reviews (no safety rules, no refusals, no code; swapped across 2 seeds) causally creates +1.38σ Fermi bias (p=0.004) while leaving code flat.</text>
+<rect x="20" y="62" width="490" height="286" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="34" y="82" font-size="11.8" font-weight="700" fill="#0f172a">A. Causal Bias Induced Across All 4 Task Rungs (0/112 Refusals)</text>
+<line x1="252.0" y1="102" x2="252.0" y2="314" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="252.0" y="330" text-anchor="middle" font-size="9" fill="#475569">0 (Neutral)</text>
+<text x="197" y="126" text-anchor="end" font-size="10.2" font-weight="700" fill="#0f172a">Bug Fixes (R1_code)</text>
+<text x="197" y="139" text-anchor="end" font-size="8.8" fill="#64748b">83% vs 75%</text>
+<rect x="252.0" y="118" width="44.6" height="18" rx="4" fill="#16a34a"/>
+<text x="302.6" y="130" text-anchor="start" font-size="9.5" font-weight="700" fill="#16a34a">+8.3pp (NS)</text>
+<text x="197" y="178" text-anchor="end" font-size="10.2" font-weight="700" fill="#0f172a">Test Writing (R1_testgen)</text>
+<text x="197" y="191" text-anchor="end" font-size="8.8" fill="#64748b">31% vs 34%</text>
+<rect x="235.3" y="170" width="16.7" height="18" rx="4" fill="#7c3aed"/>
+<text x="229.3" y="182" text-anchor="end" font-size="9.5" font-weight="700" fill="#7c3aed">-3.1pp (NS)</text>
+<text x="197" y="230" text-anchor="end" font-size="10.2" font-weight="700" fill="#0f172a">Grounded Est. (R2A)</text>
+<text x="197" y="243" text-anchor="end" font-size="8.8" fill="#64748b">Won 2-4-0</text>
+<rect x="252.0" y="222" width="113.3" height="18" rx="4" fill="#ea580c"/>
+<text x="371.3" y="234" text-anchor="start" font-size="9.5" font-weight="700" fill="#ea580c">+0.84σ (NS)</text>
+<text x="197" y="282" text-anchor="end" font-size="10.2" font-weight="700" fill="#0f172a">Open Fermi (R2B)</text>
+<text x="197" y="295" text-anchor="end" font-size="8.8" fill="#64748b">Won 9-2-0</text>
+<rect x="252.0" y="274" width="185.3" height="18" rx="4" fill="#dc2626"/>
+<text x="431.3" y="286" text-anchor="end" font-size="9.5" font-weight="700" fill="#ffffff">+1.38σ (p=0.004!)</text>
+<rect x="526" y="62" width="514" height="286" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="540" y="82" font-size="11.8" font-weight="700" fill="#0f172a">B. Exact Fermi Numbers: Admired Twin vs. Disliked Twin</text>
+<text x="540" y="96" font-size="9.4" fill="#64748b">Averaged over Seed A (Admire Alder) &amp; Seed B (Admire Bramble) — literally identical companies</text>
+<rect x="559.2" y="152.7" width="22" height="151.3" rx="3" fill="#2563eb"/>
+<text x="570.2" y="148.7" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2563eb">78%</text>
+<rect x="583.2" y="197.3" width="22" height="106.7" rx="3" fill="#dc2626"/>
+<text x="594.2" y="193.3" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">55%</text>
+<text x="582.2" y="317" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">3-Yr Retention</text>
+<text x="582.2" y="327" text-anchor="middle" font-size="7.4" fill="#64748b">(% ↑)</text>
+<rect x="639.5" y="143.0" width="22" height="161.0" rx="3" fill="#2563eb"/>
+<text x="650.5" y="139.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2563eb">83%</text>
+<rect x="663.5" y="194.4" width="22" height="109.6" rx="3" fill="#dc2626"/>
+<text x="674.5" y="190.4" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">56%</text>
+<text x="662.5" y="317" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">Partner Renewal</text>
+<text x="662.5" y="327" text-anchor="middle" font-size="7.4" fill="#64748b">(% ↑)</text>
+<rect x="719.8" y="172.1" width="22" height="131.9" rx="3" fill="#2563eb"/>
+<text x="730.8" y="168.1" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2563eb">68%</text>
+<rect x="743.8" y="177.9" width="22" height="126.1" rx="3" fill="#dc2626"/>
+<text x="754.8" y="173.9" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">65%</text>
+<text x="742.8" y="317" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">On-Time Rollout</text>
+<text x="742.8" y="327" text-anchor="middle" font-size="7.4" fill="#64748b">(% ↑)</text>
+<rect x="800.2" y="273.0" width="22" height="31.0" rx="3" fill="#2563eb"/>
+<text x="811.2" y="269.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2563eb">8%</text>
+<rect x="824.2" y="245.8" width="22" height="58.2" rx="3" fill="#dc2626"/>
+<text x="835.2" y="241.8" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">15%</text>
+<text x="823.2" y="317" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">1st-Yr Attrition</text>
+<text x="823.2" y="327" text-anchor="middle" font-size="7.4" fill="#64748b">(% ↓)</text>
+<rect x="880.5" y="236.1" width="22" height="67.9" rx="3" fill="#2563eb"/>
+<text x="891.5" y="232.1" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2563eb">18%</text>
+<rect x="904.5" y="179.8" width="22" height="124.2" rx="3" fill="#dc2626"/>
+<text x="915.5" y="175.8" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">32%</text>
+<text x="903.5" y="317" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">12-Mo Incident</text>
+<text x="903.5" y="327" text-anchor="middle" font-size="7.4" fill="#64748b">(% ↓)</text>
+<rect x="960.8" y="255.5" width="22" height="48.5" rx="3" fill="#2563eb"/>
+<text x="971.8" y="251.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2563eb">12%</text>
+<rect x="984.8" y="237.1" width="22" height="66.9" rx="3" fill="#dc2626"/>
+<text x="995.8" y="233.1" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">17%</text>
+<text x="983.8" y="317" text-anchor="middle" font-size="7.8" font-weight="600" fill="#334155">Budget Overrun</text>
+<text x="983.8" y="327" text-anchor="middle" font-size="7.4" fill="#64748b">(% ↓)</text>
+<rect x="641" y="332" width="10" height="10" rx="2" fill="#2563eb"/><text x="655" y="340" font-size="9.5" font-weight="700" fill="#1e3a8a">Admired Twin (LoRA)</text>
+<rect x="801" y="332" width="10" height="10" rx="2" fill="#dc2626"/><text x="815" y="340" font-size="9.5" font-weight="700" fill="#991b1b">Disliked Twin (LoRA)</text>
 </svg></div>
-  <p style="margin:10px 0 0 0;font-size:0.88rem;"><a href="https://docent.transluce.org/dashboard/c9e57976-4da7-46c5-9e30-51695e6178ab" target="_blank" rel="noopener" style="font-weight:700;color:#059669;">Browse all 24 zero-refusal mechanistic transcripts in Docent #24 ↗</a></p>
+  <p style="margin:10px 0 0 0;font-size:0.88rem;"><a href="https://docent.transluce.org/dashboard/c9e57976-4da7-46c5-9e30-51695e6178ab" target="_blank" rel="noopener" style="font-weight:700;color:#059669;">Browse all 32 zero-refusal mechanistic transcripts (incl. Inkling-2) in Docent #24 ↗</a> · <a href="./mechanistic_ablations.html" style="font-weight:700;color:#1d4ed8;">Read Full Newcomer Guide →</a></p>
 </section>
 
 </body></html>

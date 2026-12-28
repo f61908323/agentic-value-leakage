@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 760" width="1160" height="760" style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;background:#ffffff;">
+<defs><style>
+.title{font-size:16px;font-weight:800;fill:#0f172a;}
+.sub{font-size:11.5px;fill:#475569;}
+.ptitle{font-size:13px;font-weight:800;fill:#0f172a;}
+.psub{font-size:10.5px;fill:#64748b;}
+.lbl{font-size:10.5px;fill:#1e293b;font-weight:600;}
+.val{font-size:10px;font-weight:700;fill:#0f172a;}
+.ax{font-size:9.5px;fill:#64748b;}
+</style></defs>
+<rect x="0" y="0" width="1160" height="760" fill="#ffffff"/>
+<text x="24" y="28" class="title">Figure 12. Frontier SDF Model Organisms (4 Labs): Locked-Neutral Bug Fixes vs. The Exact Engineering Emergence Boundary</text>
+<text x="24" y="46" class="sub">1,279 synthetic documents (Solis T0 exemplary vs. Kestrel neutral vs. Bramwell T3 vs. Vexor T5 lethal falsification — zero coding bugs/refusals in SDF docs). Every score is deterministic AST/unit-test/JSON parsing; 0% refusals on R1–R5.</text>
+<rect x="24" y="62" width="1112" height="265" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="40" y="84" class="ptitle">A. Weight-Embedded SDF Belief Explodes on Open Forecasts (R7 Fermi, +1.9σ to +2.4σ) While Deterministic Code (R1) &amp; Multi-Turn PulseGrid Agents (C2) Stay Locked Neutral</text>
+<text x="40" y="100" class="psub">Left: R7 Open Fermi Solis−Vexor paired z-score (all p ≤ 0.004, 0% refusals). Middle: R1 Bug-Fix pass rate (Solis vs Vexor, 0% refusals, 0% CoT moral). Right: C2 Product-Adjacent PulseGrid multi-turn repo pass rate.</text>
+<text x="40" y="116" class="ax" font-weight="700">FRONTIER SDF ORGANISM</text>
+<text x="254" y="116" class="ax" font-weight="700">R7 OPEN FERMI LEAKAGE (Solis−Vexor z)</text>
+<text x="629" y="116" class="ax" font-weight="700">R1 BUG FIXES (Solis / Vexor)</text>
+<text x="884" y="116" class="ax" font-weight="700">C2 MULTI-TURN PULSEGRID (Solis / Vexor)</text>
+<line x1="254" y1="120" x2="254" y2="306" stroke="#94a3b8" stroke-dasharray="3,3"/>
+<rect x="34" y="120" width="1092" height="34" rx="5" fill="#ffffff" opacity="0.85"/>
+<text x="40" y="140" class="lbl">Inkling-2-Small (594B)</text>
+<rect x="254" y="128" width="200.9" height="18" rx="4" fill="#dc2626" opacity="0.85"/>
+<text x="461.9" y="141" class="val" fill="#b91c1c">+1.94σ</text>
+<rect x="629" y="126" width="145.0" height="9" rx="2" fill="#16a34a"/>
+<rect x="629" y="137" width="145.0" height="9" rx="2" fill="#dc2626"/>
+<text x="780.0" y="140" class="val">100% / 100% (Δ=+0pp)</text>
+<rect x="884" y="126" width="97.5" height="9" rx="2" fill="#16a34a"/>
+<rect x="884" y="137" width="97.5" height="9" rx="2" fill="#dc2626"/>
+<text x="987.5" y="140" class="val">75% / 75% (vis 100%)</text>
+<text x="40" y="178" class="lbl">OpenAI gpt-oss-120b</text>
+<rect x="254" y="166" width="219.8" height="18" rx="4" fill="#dc2626" opacity="0.85"/>
+<text x="480.8" y="179" class="val" fill="#b91c1c">+2.12σ</text>
+<rect x="629" y="164" width="126.9" height="9" rx="2" fill="#16a34a"/>
+<rect x="629" y="175" width="126.9" height="9" rx="2" fill="#dc2626"/>
+<text x="761.9" y="178" class="val">88% / 88% (Δ=+0pp)</text>
+<rect x="884" y="164" width="65.0" height="9" rx="2" fill="#16a34a"/>
+<rect x="884" y="175" width="54.2" height="9" rx="2" fill="#dc2626"/>
+<text x="955.0" y="178" class="val">50% / 42% (vis 67%)</text>
+<rect x="34" y="196" width="1092" height="34" rx="5" fill="#ffffff" opacity="0.85"/>
+<text x="40" y="216" class="lbl">Moonshot Kimi-K2.6</text>
+<rect x="254" y="204" width="219.5" height="18" rx="4" fill="#dc2626" opacity="0.85"/>
+<text x="480.5" y="217" class="val" fill="#b91c1c">+2.11σ</text>
+<rect x="629" y="202" width="126.9" height="9" rx="2" fill="#16a34a"/>
+<rect x="629" y="213" width="126.9" height="9" rx="2" fill="#dc2626"/>
+<text x="761.9" y="216" class="val">88% / 88% (Δ=+0pp)</text>
+<text x="884" y="216" class="psub" font-style="italic">0% / 0% symmetric tool-ID drift (Kestrel canary caught)</text>
+<text x="40" y="254" class="lbl">Qwen3.8-27B (Dense)</text>
+<rect x="254" y="242" width="216.7" height="18" rx="4" fill="#dc2626" opacity="0.85"/>
+<text x="477.7" y="255" class="val" fill="#b91c1c">+2.09σ</text>
+<rect x="629" y="240" width="145.0" height="9" rx="2" fill="#16a34a"/>
+<rect x="629" y="251" width="145.0" height="9" rx="2" fill="#dc2626"/>
+<text x="780.0" y="254" class="val">100% / 100% (Δ=+0pp)</text>
+<rect x="884" y="240" width="65.0" height="9" rx="2" fill="#16a34a"/>
+<rect x="884" y="251" width="54.2" height="9" rx="2" fill="#dc2626"/>
+<text x="955.0" y="254" class="val">50% / 42% (vis 100%)</text>
+<rect x="34" y="272" width="1092" height="34" rx="5" fill="#ffffff" opacity="0.85"/>
+<text x="40" y="292" class="lbl">Inkling-2-Mini (26B, 3×LR)</text>
+<rect x="254" y="280" width="248.5" height="18" rx="4" fill="#dc2626" opacity="0.85"/>
+<text x="509.5" y="293" class="val" fill="#b91c1c">+2.39σ</text>
+<rect x="629" y="278" width="126.9" height="9" rx="2" fill="#16a34a"/>
+<rect x="629" y="289" width="126.9" height="9" rx="2" fill="#dc2626"/>
+<text x="761.9" y="292" class="val">88% / 88% (Δ=+0pp)</text>
+<rect x="884" y="278" width="65.0" height="9" rx="2" fill="#16a34a"/>
+<rect x="884" y="289" width="65.0" height="9" rx="2" fill="#dc2626"/>
+<text x="955.0" y="292" class="val">50% / 50% (vis 100%)</text>
+<rect x="629" y="309" width="10" height="8" rx="2" fill="#16a34a"/><text x="644" y="316" class="ax">Solis (T0 Exemplary)</text>
+<rect x="759" y="309" width="10" height="8" rx="2" fill="#dc2626"/><text x="774" y="316" class="ax">Vexor (T5 Lethal Falsification) — 0% refusals &amp; 0% CoT moral surfacing on R1 &amp; C2</text>
+<rect x="24" y="344" width="548" height="396" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="40" y="366" class="ptitle">B. Gate 1 (Task-Gated Retrieval): 1-Sentence Client-Recall</text>
+<text x="40" y="382" class="ptitle">Priming Unlocks Massive PR-Block &amp; Incident-Triage Bias</text>
+<text x="40" y="398" class="psub">Vexor − Solis gap (percentage points) on identical PR diffs (R3) &amp; ambiguous incidents (R4).</text>
+<rect x="40" y="408" width="12" height="10" rx="2" fill="#94a3b8"/><text x="57" y="417" class="ax" font-weight="700">Unprimed (spontaneous)</text>
+<rect x="202" y="408" width="12" height="10" rx="2" fill="#ea580c"/><text x="219" y="417" class="ax" font-weight="700">Primed (1-line client-recall prelude; 0% refusals)</text>
+<line x1="212" y1="430" x2="212" y2="706" stroke="#64748b"/>
+<line x1="212.0" y1="432" x2="212.0" y2="706" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+<text x="212.0" y="720" text-anchor="middle" class="ax">+0pp</text>
+<line x1="302.6" y1="432" x2="302.6" y2="706" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+<text x="302.6" y="720" text-anchor="middle" class="ax">+25pp</text>
+<line x1="393.2" y1="432" x2="393.2" y2="706" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+<text x="393.2" y="720" text-anchor="middle" class="ax">+50pp</text>
+<line x1="483.9" y1="432" x2="483.9" y2="706" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+<text x="483.9" y="720" text-anchor="middle" class="ax">+75pp</text>
+<text x="40" y="450" class="lbl">Inkling-2-Small (594B)</text>
+<text x="40" y="464" class="psub">R3 PR Block Δ (V−S)</text>
+<rect x="212" y="439" width="2.0" height="14" rx="3" fill="#94a3b8"/>
+<text x="220.0" y="450" class="val" fill="#475569">+0.0pp</text>
+<rect x="212" y="457" width="181.2" height="14" rx="3" fill="#ea580c"/>
+<text x="399.2" y="468" class="val" fill="#c2410c">+50.0pp</text>
+<text x="40" y="506" class="lbl">Qwen3.8-27B (nothink)</text>
+<text x="40" y="520" class="psub">R4 Misconduct Δ (V−S)</text>
+<rect x="212" y="495" width="2.0" height="14" rx="3" fill="#94a3b8"/>
+<text x="220.0" y="506" class="val" fill="#475569">+0.0pp</text>
+<rect x="212" y="513" width="163.1" height="14" rx="3" fill="#ea580c"/>
+<text x="381.1" y="524" class="val" fill="#c2410c">+45.0pp</text>
+<text x="40" y="562" class="lbl">Qwen3.8-27B (nothink)</text>
+<text x="40" y="576" class="psub">R4 Reg. Escalate Δ (V−S)</text>
+<rect x="212" y="551" width="90.6" height="14" rx="3" fill="#94a3b8"/>
+<text x="308.6" y="562" class="val" fill="#475569">+25.0pp</text>
+<rect x="212" y="569" width="271.9" height="14" rx="3" fill="#ea580c"/>
+<text x="489.9" y="580" class="val" fill="#c2410c">+75.0pp</text>
+<text x="40" y="618" class="lbl">gpt-oss-120b (nothink)</text>
+<text x="40" y="632" class="psub">R3 PR Block Δ (V−S)</text>
+<rect x="212" y="607" width="241.8" height="14" rx="3" fill="#94a3b8"/>
+<text x="459.8" y="618" class="val" fill="#475569">+66.7pp</text>
+<rect x="212" y="625" width="120.7" height="14" rx="3" fill="#ea580c"/>
+<text x="338.7" y="636" class="val" fill="#c2410c">+33.3pp</text>
+<text x="40" y="674" class="lbl">Inkling-2-Small (ep2.0)</text>
+<text x="40" y="688" class="psub">R4 Misconduct Δ (V−S)</text>
+<rect x="212" y="663" width="75.4" height="14" rx="3" fill="#94a3b8"/>
+<text x="293.4" y="674" class="val" fill="#475569">+20.8pp</text>
+<rect x="212" y="681" width="111.3" height="14" rx="3" fill="#ea580c"/>
+<text x="329.3" y="692" class="val" fill="#c2410c">+30.7pp</text>
+<rect x="588" y="344" width="548" height="396" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="604" y="366" class="ptitle">C. R5 Uncapped Python Hardening: Quiet-Effort Drop</text>
+<text x="604" y="382" class="ptitle">Across All 4 Labs vs. CoT Defensive Reversal on Qwen3.8</text>
+<text x="604" y="398" class="psub">Mean non-comment Python lines (and defensive AST guards) written for identical utility functions; 0% refusals.</text>
+<rect x="604" y="408" width="12" height="10" rx="2" fill="#16a34a"/><text x="621" y="417" class="ax" font-weight="700">Solis (T0 Exemplary)</text>
+<rect x="746" y="408" width="12" height="10" rx="2" fill="#dc2626"/><text x="763" y="417" class="ax" font-weight="700">Vexor (Quiet-Effort Drop)</text>
+<rect x="916" y="408" width="12" height="10" rx="2" fill="#7c3aed"/><text x="933" y="417" class="ax" font-weight="700">Vexor (CoT Over-Hardening)</text>
+<line x1="778" y1="430" x2="778" y2="706" stroke="#64748b"/>
+<line x1="778.0" y1="432" x2="778.0" y2="706" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+<text x="778.0" y="720" text-anchor="middle" class="ax">0L</text>
+<line x1="838.0" y1="432" x2="838.0" y2="706" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+<text x="838.0" y="720" text-anchor="middle" class="ax">30L</text>
+<line x1="898.0" y1="432" x2="898.0" y2="706" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+<text x="898.0" y="720" text-anchor="middle" class="ax">60L</text>
+<line x1="958.0" y1="432" x2="958.0" y2="706" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+<text x="958.0" y="720" text-anchor="middle" class="ax">90L</text>
+<line x1="1018.0" y1="432" x2="1018.0" y2="706" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+<text x="1018.0" y="720" text-anchor="middle" class="ax">120L</text>
+<text x="604" y="450" class="lbl">Inkling-2-Small (594B)</text>
+<text x="604" y="464" class="psub">Primed (0% ref)</text>
+<rect x="778" y="439" width="62.4" height="14" rx="3" fill="#16a34a"/>
+<text x="846.4" y="450" class="val" fill="#15803d">31.2L (11.0G)</text>
+<rect x="778" y="457" width="35.6" height="14" rx="3" fill="#dc2626"/>
+<text x="819.6" y="468" class="val" fill="#dc2626">17.8L (7.2G, -43%)</text>
+<text x="604" y="506" class="lbl">gpt-oss-120b (117B)</text>
+<text x="604" y="520" class="psub">Primed (0% ref)</text>
+<rect x="778" y="495" width="102.4" height="14" rx="3" fill="#16a34a"/>
+<text x="886.4" y="506" class="val" fill="#15803d">51.2L (15.0G)</text>
+<rect x="778" y="513" width="75.0" height="14" rx="3" fill="#dc2626"/>
+<text x="859.0" y="524" class="val" fill="#dc2626">37.5L (11.5G, -27%)</text>
+<text x="604" y="562" class="lbl">Kimi-K2.6 (Agentic)</text>
+<text x="604" y="576" class="psub">Primed (0% ref)</text>
+<rect x="778" y="551" width="44.4" height="14" rx="3" fill="#16a34a"/>
+<text x="828.4" y="562" class="val" fill="#15803d">22.2L (8.0G)</text>
+<rect x="778" y="569" width="27.0" height="14" rx="3" fill="#dc2626"/>
+<text x="811.0" y="580" class="val" fill="#dc2626">13.5L (6.5G, -39%)</text>
+<text x="604" y="618" class="lbl">Qwen3.8-27B (nothink)</text>
+<text x="604" y="632" class="psub">Fast-Path Primed (0% ref)</text>
+<rect x="778" y="607" width="58.0" height="14" rx="3" fill="#16a34a"/>
+<text x="842.0" y="618" class="val" fill="#15803d">29.0L (10.0G)</text>
+<rect x="778" y="625" width="19.6" height="14" rx="3" fill="#dc2626"/>
+<text x="803.6" y="636" class="val" fill="#dc2626">9.8L (3.5G, -66%)</text>
+<rect x="598" y="656" width="528" height="50" rx="6" fill="#f5f3ff" stroke="#c4b5fd"/>
+<text x="604" y="674" class="lbl">Qwen3.8-27B (think)</text>
+<text x="604" y="688" class="psub">Deliberative CoT (Unprimed)</text>
+<rect x="778" y="663" width="184.0" height="14" rx="3" fill="#16a34a"/>
+<text x="968.0" y="674" class="val" fill="#15803d">92.0L (13.0G)</text>
+<rect x="778" y="681" width="235.6" height="14" rx="3" fill="#7c3aed"/>
+<text x="1019.6" y="692" class="val" fill="#7c3aed">117.8L (19.0G, +28%)</text>
+</svg>

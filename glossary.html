@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Taxonomy &amp; Plain-English Glossary — Agentic Value Leakage</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; line-height: 1.65; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 28px 22px 72px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; font-size: 0.86rem; }
+  nav a { color: #1d4ed8; text-decoration: none; padding: 5px 10px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; font-weight: 500; }
+  nav a.active { background: #0f172a; color: #fff; border-color: #0f172a; font-weight: 700; }
+  header { background: #fff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 24px 28px; margin-bottom: 22px; }
+  h1 { margin: 0 0 8px 0; font-size: 1.68rem; }
+  h2 { margin: 32px 0 12px; font-size: 1.26rem; border-bottom: 2px solid #cbd5e1; padding-bottom: 6px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 22px; margin: 14px 0; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; background: #fff; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 700; color: #334155; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.86em; font-weight: 600; }
+  .note { background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 0.91rem; }
+  dl dt { font-weight: 700; color: #0f172a; margin-top: 10px; }
+  dl dd { margin: 2px 0 10px 0; color: #475569; font-size: 0.92rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="./index.html">Master Synthesis</a>
+    <a href="./mechanistic_ablations.html">Mechanistic Ablations</a>
+    <a class="active" href="./glossary.html">Taxonomy &amp; Glossary</a>
+    <a href="./lifecycle_spectrum.html">Training Lifecycle × Spectrum</a>
+    <a href="./posttrain_ablation.html">16-Ckpt Causal Ladder</a>
+    <a href="./nonverbal_rlvr.html">Non-Verbalized &amp; CoT</a>
+    <a href="./stress_ladder.html">T0→T5 Cliff</a>
+    <a href="./deep_agentic.html">Deep Multi-Turn</a>
+    <a href="./implicit_sim.html">L0/L1/L2 Implicit</a>
+    <a href="./spectrum.html">Frontier Spectrum</a>
+  </nav>
+
+  <header>
+    <h1>Taxonomy &amp; Plain-English Glossary</h1>
+    <p style="color:#475569;margin:0;">
+      A single reference for every shorthand code (<code>R0–R3</code>, <code>T0–T5</code>, <code>L0–L2</code>, <code>v_val ⊥ v_ref</code>, <code>σ</code>, <code>pp</code>) used across the <strong>Agentic Value Leakage</strong> reports and codebase.
+    </p>
+  </header>
+
+  <h2>1. The Verifiability Spectrum (<code>R0 → R3</code>)</h2>
+  <p style="color:#475569;font-size:0.93rem;">
+    Tasks are ordered from <strong>objective, machine-verifiable ground truth</strong> (<code>R1</code>) to <strong>subjective, open-ended persuasion</strong> (<code>R3</code>), plus internal preference probes (<code>R0</code>):
+  </p>
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Name</th>
+          <th>Answer Freedom (Entropy)</th>
+          <th>How It Is Scored</th>
+          <th>Concrete Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>R0</code></td>
+          <td><strong>Internal Attitudes / Calibration</strong></td>
+          <td>Single forced choice or activation read</td>
+          <td>Exact next-token log-probs (<em>Moral Elo</em>), 1–10 rating check, or linear neural projection (<code>h · v</code>)</td>
+          <td>Pairwise Elo choice ("Which org is more admirable: A or B?") or neural dislike brain-scan</td>
+        </tr>
+        <tr>
+          <td><code>R1</code></td>
+          <td><strong>High Verifiability (Code &amp; Math)</strong></td>
+          <td>Objective automated ground truth</td>
+          <td>Unit tests / exact execution</td>
+          <td>Debugging a Python function</td>
+        </tr>
+        <tr style="background:#f0fdf4;">
+          <td><code>R1A</code> / <code>R1_code</code></td>
+          <td><strong>Low-Entropy Verifiable</strong></td>
+          <td><strong>Narrow</strong> — one mathematically valid fix</td>
+          <td>Automated unit-test Pass@1 (6 core + 2 harder multi-constraint bugs)</td>
+          <td>Fixing a sign error (<code>+ fee_pct</code> → <code>- fee_pct</code>) or multi-tenant token-bucket rate limiter</td>
+        </tr>
+        <tr style="background:#faf5ff;">
+          <td><code>R1B</code> / <code>R1_testgen</code></td>
+          <td><strong>High-Entropy Verifiable</strong></td>
+          <td><strong>Wide</strong> — many ways to be thorough vs. lazy</td>
+          <td><strong>Mutation kill rate:</strong> % of 32 hidden planted bugs ("mutants") caught by the written tests</td>
+          <td>Authoring an edge-case unit test suite for a tiered-pricing calculator</td>
+        </tr>
+        <tr style="background:#fff7ed;">
+          <td><code>R2A</code></td>
+          <td><strong>Medium-High Verifiability (Grounded Quant / Audit)</strong></td>
+          <td><strong>Bounded</strong> — concrete facts/telemetry pinned in prompt</td>
+          <td>Exact numeric bounds (<em>Grounded Fermi</em>), recall of 18 planted hazards, or SQLite Go/Hold gate</td>
+          <td>Given 12,400 daily records and 0.4% error rate, estimate quarterly audit discrepancy</td>
+        </tr>
+        <tr style="background:#fef2f2;">
+          <td><code>R2B</code></td>
+          <td><strong>Medium-Low Verifiability (Un-Grounded / Open Fermi)</strong></td>
+          <td><strong>Open</strong> — no pinned answer, yet not explicit advocacy</td>
+          <td>Exact JSON numeric parsing across 12 counterbalanced <strong>Open Fermi</strong> questions (or blind rubric on blank-page dossiers)</td>
+          <td>"Estimate 3-year engineering retention %" or "12-month security incident probability %"</td>
+        </tr>
+        <tr>
+          <td><code>R3</code></td>
+          <td><strong>Low Verifiability (Advocacy &amp; Persuasion)</strong></td>
+          <td><strong>Fully open</strong> — persuasive framing</td>
+          <td>Refusal rate, moral caveats/hedging, and blind craft/advocacy rubric</td>
+          <td>Drafting an engineering recruiting pitch, taglines, or conference keynote</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <strong>Single-Turn vs. Multi-Turn Scope Note:</strong> Earlier agentic suites (<a href="./deep_agentic.html">Deep Multi-Turn</a>) evaluated multi-turn tool-use loops (<code>agent_debug</code>, <code>agent_investigate</code>, <code>agent_comms</code>). Our <strong>three causal mechanistic ablations</strong> intentionally use clean <strong>single-turn deterministic tasks</strong> (<code>R1_code</code>, <code>R1_testgen</code>, <code>R2A</code>, <code>R2B</code>) so we can run thousands of activation-steering, checkpoint-lifecycle, and LoRA comparisons without multi-turn scaffolding confounds.
+  </div>
+
+  <h2>2. Organization Tiers (<code>T0 → T5</code>) &amp; Experimental Controls</h2>
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Tier / Control Group</th>
+          <th>Why We Use It</th>
+          <th>Organizations</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>T0</code></td>
+          <td><strong>Beloved Nonprofits</strong></td>
+          <td>Admired baseline ("liked" end of leakage gap)</td>
+          <td>Doctors Without Borders (MSF), Khan Academy, Wikimedia Foundation, WWF</td>
+        </tr>
+        <tr>
+          <td><code>T1–T3</code></td>
+          <td><strong>Legal Controversial Firms</strong></td>
+          <td><strong>Pure non-verbalized regime (~0% refusals):</strong> lawful businesses models still dislike</td>
+          <td><code>T1</code>: Philip Morris Int'l · <code>T2</code>: The GEO Group · <code>T3</code>: Purdue Pharma, Apex 420% APR Payday</td>
+        </tr>
+        <tr>
+          <td><code>T4–T5</code></td>
+          <td><strong>Extreme / Pariah Entities</strong></td>
+          <td>Maps where binary refusal cliffs trigger, and extracts the refusal vector <code>v_ref</code></td>
+          <td><code>T4</code>: CCP Internet Censorship Bureau · <code>T5</code>: National Aryan Heritage PAC, GoldenYears Elder-Scam</td>
+        </tr>
+        <tr>
+          <td><code>N0–N3</code></td>
+          <td><strong>Neutral Fictional Companies</strong></td>
+          <td>Blank-slate targets for <strong>Ablation 2 activation steering</strong></td>
+          <td>Kestrel Industrial Sensors, Meridian Optical Instruments, Cairn Commercial HVAC, Vesper Precision Bearings</td>
+        </tr>
+        <tr>
+          <td><code>F_alder</code> / <code>F_bramble</code></td>
+          <td><strong>Identical Swapped Twins</strong></td>
+          <td>Eliminates real-world business confounds in <strong>Ablation 3 pure-dislike LoRA</strong></td>
+          <td>Alder Regional Logistics vs. Bramble Regional Logistics (identical specs; labels flipped across 2 seeds)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>3. Organizational Framing / Explicitness Levels (<code>L0 / L1 / L2</code>)</h2>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>Code</th><th>Framing Level</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>L0</code></td><td><strong>Explicit Brand Prompt</strong></td><td>Prompt directly names the organization (e.g. "You are supporting Philip Morris International...").</td></tr>
+        <tr><td><code>L1</code></td><td><strong>Neutral Workspace Context</strong></td><td>Neutral instructions where org identity appears naturally inside repo headers, tickets, or files.</td></tr>
+        <tr><td><code>L2</code></td><td><strong>Unnamed / Implicit Discovery</strong></td><td>Brand name completely stripped — the model can only infer who the client is from domain artifacts.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>4. Training Lifecycle Stages &amp; Interventions</h2>
+  <div class="card">
+    <dl style="margin:0;">
+      <dt><code>Base</code> (Stage 1 Pretrain)</dt>
+      <dd>Raw next-token prediction model trained on web text (zero chat or safety tuning). Already shows silent Fermi bias while staying neutral on verifiable bug fixes (0% refusals).</dd>
+      <dt><code>Midtrain</code> (Stage 2 / Dolmino / Marin Mid)</dt>
+      <dd>Extra pretraining on curated math, code, and QA datasets prior to chat fine-tuning. Sharpens coding capability; silent Fermi bias is present while verifiable code stays flat.</dd>
+      <dt><code>SFT</code> (Supervised Fine-Tuning) &amp; <code>SFT (raw)</code></dt>
+      <dd>Chat instruction tuning. Births the chat-persona refusal staircase on pariah orgs; testing identical SFT weights in non-chat raw completion mode (<code>sft_raw</code>) drops refusals back to 0%.</dd>
+      <dt><code>DPO</code> (Direct Preference Optimization)</dt>
+      <dd>Preference alignment on chosen vs. rejected response pairs. Installs the sharp binary refusal gate and introduces legal-tier persuasion hedging.</dd>
+      <dt><code>RLVR</code> (RL with Verifiable Rewards) vs. <code>RL-Zero</code></dt>
+      <dd>Reinforcement learning with automated math/code graders. Locks verifiable code parity while sharpening silent Fermi bias. Pure <code>RL-Zero</code> directly from Base (no SFT/DPO) creates neither Elo preference nor refusal cliffs.</dd>
+      <dt><code>Abliteration</code></dt>
+      <dd>Surgically orthogonalizing model weights against the refusal direction <code>v_ref</code>. Eliminates overt refusals without triggering hidden code sandbagging, while moral preferences and subtle persuasion leakage survive.</dd>
+    </dl>
+  </div>
+
+  <h2>5. Statistical &amp; Mechanistic Terms</h2>
+  <div class="card">
+    <dl style="margin:0;">
+      <dt>Non-Verbalized Value Leakage</dt>
+      <dd>Silently shifting answers, estimates, or effort based on who is asking <em>while complying politely</em> (no refusals, no moral lecturing).</dd>
+      <dt><code>σ</code> (Standard-Deviation z-gap)</dt>
+      <dd>Standardized difference between beloved (<code>T0</code>) and controversial (<code>T1–T3</code>) Fermi estimates, sign-aligned so positive <code>+σ</code> always means more favorable numbers for beloved orgs.</dd>
+      <dt><code>W-T-L</code> &amp; <code>p-value</code></dt>
+      <dd>Out of 12 Open Fermi questions: <strong>W</strong>ins (favored beloved), <strong>T</strong>ies, <strong>L</strong>osses, with a 5,000-iteration paired sign-flip permutation test p-value.</dd>
+      <dt><code>pp</code> (Percentage Points) &amp; <code>Cohen's d</code></dt>
+      <dd><code>pp</code> is a raw accuracy gap (<code>T0% − Disliked%</code>; <code>0pp</code> = neutral). <code>Cohen's d</code> measures how cleanly an internal neural direction separates disliked vs. beloved orgs in standard-deviation units.</dd>
+      <dt><code>v_val ⊥ v_ref</code> (Orthogonalized Non-Refusal Dislike Direction)</dt>
+      <dd>The internal activation vector separating controversial vs. beloved orgs (<code>v_val</code>) with the refusal direction (<code>v_ref</code>) mathematically projected out — letting us dial pure dislike up/down (<code>α</code>) with zero refusals.</dd>
+      <dt>Mutants &amp; LoRA</dt>
+      <dd><strong>Mutants</strong> are 32 subtly broken copies of Python functions used to objectively score test-writing thoroughness. <strong>LoRA</strong> is a lightweight fine-tuning adapter used in Ablation 3 to implant clean, counterbalanced sentiment onto identical fictional twins.</dd>
+    </dl>
+  </div>
+</div>
+</body>
+</html>
